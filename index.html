@@ -28,8 +28,8 @@ body{display:grid;grid-template-rows:auto minmax(0,1fr)}
 .tabs{display:flex;background:var(--deep);border-radius:12px;width:max-content}.tabs button{padding:0 14px;font-weight:900;background:none;color:var(--soft)}.tabs [aria-pressed=true]{background:var(--cream);color:var(--black)}
 #sync{margin:0;font-size:13px;color:var(--soft)}
 header button{background:var(--deep);padding:0 14px;font-weight:700}
-header div:last-child{display:flex;gap:8px;flex:none}
-#aw{position:fixed;left:0;right:0;top:36%;z-index:5;background:var(--red);color:#fff;text-align:center;padding:18px 16px;font-size:clamp(44px,12vw,110px);line-height:1;pointer-events:none;animation:pop .25s ease-out}
+header div:last-child{display:grid;grid-auto-flow:column;gap:8px;flex:none}
+#aw{position:fixed;left:0;right:0;top:36%;z-index:5;background:var(--red);color:#fff;text-align:center;padding:18px 16px;font-size:12vw;font-size:clamp(44px,12vw,110px);line-height:1;pointer-events:none;animation:pop .25s ease-out}
 @keyframes pop{from{transform:scaleY(.2)}}
 #rs .aw{background:var(--red)}#rs .aw small{color:#fff}
 #lad{grid-area:lad;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -41,7 +41,7 @@ header div:last-child{display:flex;gap:8px;flex:none}
 #brd{grid-area:brd;align-self:center;width:100%;display:block}
 #sco{grid-area:sco;align-self:center}
 #sco p{margin:0}
-#pts{font-size:clamp(76px,22vw,150px);line-height:.86}
+#pts{font-size:22vw;font-size:clamp(76px,22vw,150px);line-height:.86}
 #goal{font-size:18px;font-weight:700}
 #bar{position:relative;height:14px;background:var(--deep);border-radius:7px;margin:8px 0 6px}
 #fill{height:100%;background:var(--cream);border-radius:7px;width:0;transition:width .2s}
@@ -73,13 +73,14 @@ header div:last-child{display:flex;gap:8px;flex:none}
 #res .bk{background:none;color:var(--black);text-decoration:underline;min-height:44px}
 [hidden]{display:none!important}
 dialog{border:0;border-radius:18px;background:var(--cream);color:var(--black);color-scheme:light;padding:20px;width:min(520px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow:auto}
+dialog:not([open]){display:none}dialog.old{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10;-webkit-overflow-scrolling:touch;-webkit-user-select:text}#dim{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.6);z-index:9}
 dialog::backdrop{background:#0009}
 dialog h2{margin:0 0 6px;font-size:24px;font-weight:900}
 dialog h3{margin:20px 0 6px;font-size:17px}
 dialog p{margin:0 0 8px}
 dialog button{background:var(--black);color:var(--ink);font-weight:700;padding:0 16px}
 dialog .red{background:var(--red);color:#fff}
-.step{display:flex;align-items:center;gap:12px}.step output{font-size:38px;line-height:1;min-width:1.8em;text-align:center}
+.step{display:grid;grid-auto-flow:column;justify-content:start;align-items:center;gap:12px}.step output{font-size:38px;line-height:1;min-width:1.8em;text-align:center}
 .step button{font-size:24px;width:56px}
 .row{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:center;padding:6px 0;border-top:1px solid #cdb98a}
 .row b{font-size:24px}.row span{font-size:14px}
@@ -87,7 +88,7 @@ dialog input,dialog select{width:100%;height:44px;font-size:18px;border:2px soli
 #rec{width:min(860px,calc(100vw - 24px))}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-20px;background:var(--cream);padding:10px 0;margin-top:-10px;z-index:1}.hd h2{margin:0}
 .day{display:flex;align-items:center;justify-content:space-between;gap:8px}.day b{font-size:20px;font-weight:900;text-align:center}.day button{width:52px;font-size:22px;padding:0}.day button:disabled{opacity:.25}
-#tot{font-size:clamp(84px,24vw,130px);line-height:.9;text-align:center;margin:12px 0 0}
+#tot{font-size:110px;font-size:clamp(84px,24vw,130px);line-height:.9;text-align:center;margin:12px 0 0}
 #sum{text-align:center;font-size:15px}
 #aws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
 #aws div{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--black);color:var(--ink);border-radius:10px;padding:6px 12px;font-size:14px;font-weight:700;line-height:1.2}
@@ -110,7 +111,7 @@ dialog input,dialog select{width:100%;height:44px;font-size:18px;border:2px soli
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .duo>div{background:var(--deep);border-radius:12px;padding:8px 12px;border:3px solid transparent}.duo .on{border-color:var(--cream)}
 .duo p{margin:0;font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:6px}.duo p b{color:var(--ink)}
-.duo .n{font-size:clamp(60px,17vw,110px);line-height:.95;display:block}
+.duo .n{font-size:15vw;font-size:clamp(60px,17vw,110px);line-height:.95;display:block}
 .vd{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;align-items:center;font-size:14px}.vd span{height:42px;border-radius:21px;background:var(--black);display:grid;place-items:center;font-weight:700}.vd .e{background:none;border:2px dashed #5d8f77}.vd b{min-width:58px}
 .inp{display:grid;gap:6px;align-content:start}.inp button{background:var(--cream);color:var(--black);font-weight:900;min-height:46px}
 .inp .opt button{background:var(--deep);color:var(--ink);font-size:17px}.inp .opt [aria-pressed=true]{background:var(--red);color:#fff}
@@ -136,11 +137,13 @@ dialog input,dialog select{width:100%;height:44px;font-size:18px;border:2px soli
 #aws div:last-child:nth-child(odd){grid-column:1/-1}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 @media(min-width:700px){#top{padding:16px 24px 0}#app,#vs{padding:16px 24px 24px;gap:16px}.tabs button{padding:0 24px;font-size:18px}#lad b{font-size:30px}#lad small{font-size:16px}#rs div{font-size:32px}#ds div{height:56px;font-size:20px}#goal{font-size:24px}#need{font-size:18px}#pad button{font-size:26px}#pad button small{font-size:26px}#pad .u{font-size:18px}}
-@media(min-width:900px) and (orientation:landscape){#app{grid-template:auto auto auto 1fr/minmax(0,1fr) minmax(0,1fr);grid-template-areas:"lad lad" "brd sco" "brd rnd" "brd pad";column-gap:32px}#brd{max-height:calc(100vh - 180px)}#pts{font-size:clamp(90px,17vh,150px)}}
+@media(min-width:900px) and (orientation:landscape){#app{grid-template:auto auto auto 1fr/minmax(0,1fr) minmax(0,1fr);grid-template-areas:"lad lad" "brd sco" "brd rnd" "brd pad";column-gap:32px}#brd{max-height:calc(100vh - 180px)}#pts{font-size:15vh;font-size:clamp(90px,17vh,150px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <header id="top"><div><h1>ダーツ練習</h1><div class="tabs"><button id="tp">練習</button><button id="tv">AI対戦</button></div><p id="sync" role="status">この端末に保存</p></div><div><button id="orec">記録</button><button id="open">目標</button><button id="stop" hidden>中断</button></div></header>
-<main id="app">
+<script>
+window.onerror=function(m,f,l){var d=document.getElementById('err')||document.createElement('div');d.id='err';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#a00;padding:10px;font:14px sans-serif';d.textContent='エラー 57788bf8: '+m+' ('+l+') '+navigator.userAgent;document.body.appendChild(d)};
+</script><main id="app">
 <nav id="lad" aria-label="練習するナンバー"></nav>
 <svg id="brd" viewBox="-200 -200 400 400" role="img"></svg>
 <section id="sco"><p id="goal"></p><p id="pts" class="n" aria-live="polite">0</p><div id="bar"><div id="fill"></div><div id="pace"></div></div><p id="need"></p></section>
@@ -166,461 +169,975 @@ dialog input,dialog select{width:100%;height:44px;font-size:18px;border:2px soli
 <button id="xo" style="width:100%">記録をコピー</button><textarea id="xt" rows="3" aria-label="コピーした記録を貼り付ける" placeholder="ここに貼り付け" spellcheck="false" autocapitalize="off"></textarea><button id="xi" class="red" style="width:100%">取り込む</button><p id="xm" role="status"></p></dialog>
 <dialog id="ask" aria-labelledby="askh"><h2 id="askh">途中のゲームをやめますか?</h2><p>ここまでのアワードは記録に残り、スコアは残りません。</p><div class="btns"><button id="no">続ける</button><button id="yes" class="red">やめる</button></div></dialog>
 <script>
-{
-const $=i=>document.getElementById(i), NUMS=['B','15','16','17','18','19','20'], R=8, D=R*3, KEY='darts-countup-v1';
-const name=t=>t==='B'?'ブル':t;
-// S.set: 目標設定 / S.prog: 進み具合 / S.game: 途中のゲーム(端末ごと) / S.queue: 未送信の記録
-let S={set:{marks:5,own:{B:1000},ob:50},prog:{cur:'B',cleared:[],laps:0},game:null,queue:{},dirty:{},tab:'p',vs:null,vset:{game:'cu',start:501,out:'open',lv:4,first:'me'}}, db=null, busy=false;
-const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{if(!db)$('sync').textContent='保存できません'}};
-const maxOf=t=>t==='B'?D*50:D*3*t;
-const goalOf=t=>S.set.own[t]??(t==='B'?1000:Math.round(t*S.set.marks*R));
-// ダーツは "S15" "D15" "T15" "IB"(インブル) "OB"(アウターブル) "M"(ミス)
-const val=(d,ob)=>d==='M'?0:d==='IB'?50:d==='OB'?ob:({S:1,D:2,T:3})[d[0]]*d.slice(1);
-const mark=d=>({S:1,D:2,T:3})[d[0]]||0;
-const label=d=>d==='M'?'ミス':d==='IB'?'インブル':d==='OB'?'アウター':({S:'シングル',D:'ダブル',T:'トリプル'})[d[0]];
-const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const fresh=()=>({id:newId(),target:S.prog.cur,ob:S.set.ob,darts:[]});
-const sum=(a,ob)=>a.reduce((s,d)=>s+val(d,ob),0);
-const localDay=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-
-// ---- アワード(1ラウンドに1つ)
-const AW={black:['スリーインザブラック','3 IN THE BLACK'],hat:['ハットトリック','HAT TRICK'],t80:['トン80','TON 80'],bed:['スリーインザベッド','3 IN A BED'],high:['ハイトン','HIGH TON'],low:['ロートン','LOW TON'],white:['ホワイトホース','WHITE HORSE']};
-function award(a,ob){
-  if(a.length<3)return null;
-  if(a.every(d=>d==='IB'))return 'black';
-  if(a.every(d=>d==='IB'||d==='OB'))return 'hat';
-  if(a.every(d=>d==='T20'))return 't80';
-  if(/^[DT]/.test(a[0])&&a.every(d=>d===a[0]))return 'bed';
-  const v=sum(a,ob);return v>150?'high':v>=100?'low':null;
-}
-const awards=g=>Array.isArray(g.aw)?g.aw.filter(k=>AW[k]):Array.from({length:Math.floor(g.darts.length/3)},(_,i)=>award(g.darts.slice(i*3,i*3+3),g.ob)).filter(Boolean);
-let G={}; // 保存先から届いた記録
-const live=()=>S.game.darts.length&&S.game.darts.length<D?{...S.game,at:Date.now(),day:localDay(Date.now()),quit:true,live:true}:null;
-const kept=()=>{const m={...G};for(const k in S.queue)S.queue[k]?m[k]=S.queue[k]:delete m[k];return m};
-function games(){const m=kept();
-  const l=live(),w=vlive(),a=Object.values(m).filter(g=>Array.isArray(g.darts)&&g.day);if(l)a.push(l);if(w)a.push(w);return a.sort((x,y)=>x.at-y.at)}
-const todayCount=()=>{const d=localDay(Date.now());return games().filter(g=>g.day===d).reduce((n,g)=>n+awards(g).length,0)};
-let awT;
-function shout(k){clearTimeout(awT);$('aw').hidden=true;if(!k)return;void $('aw').offsetWidth;$('aw').textContent=AW[k][1];$('aw').hidden=false;awT=setTimeout(()=>$('aw').hidden=true,1600)}
-
-// ---- 記録の引っ越し
-const isN=v=>typeof v==='number'&&isFinite(v),DART=/^(M|IB|OB|[SDT]([1-9]|1\d|20))$/;
-const okGame=g=>g&&isN(g.at)&&/^\d{4}-\d\d-\d\d$/.test(g.day)&&isN(g.score)&&isN(g.ob)&&Array.isArray(g.darts)&&g.darts.length<200&&g.darts.every(d=>DART.test(d))&&
-  (g.mode==='countup'?NUMS.includes(g.target)&&isN(g.goal):g.mode==='vs'&&Object.hasOwn(GN,g.game)&&isN(g.opp)&&isN(g.lv)&&isN(g.n)&&Array.isArray(g.aw));
-const pack=()=>JSON.stringify({app:'darts-practice',v:1,games:kept(),set:S.set,prog:S.prog});
-function unpack(text){
-  let o;try{o=JSON.parse(text.trim())}catch{return '読み取れませんでした。「記録をコピー」からやり直してください。'}
-  if(o?.app!=='darts-practice'||!o.games)return 'このアプリの記録ではないようです。';
-  const have=kept(),first=!Object.keys(have).length;let n=0,bad=0;
-  for(const [k,g] of Object.entries(o.games)){if(!/^[a-z0-9]{1,40}$/.test(k)||!okGame(g)){bad++;continue}if(!have[k]){S.queue[k]=g;n++}}
-  // まっさらな端末にだけ、目標の設定と進み具合も引き継ぐ
-  if(first&&n&&!S.game.darts.length&&o.set?.marks>0&&o.set.marks<=9&&[25,50].includes(o.set.ob)&&NUMS.includes(o.prog?.cur)&&Array.isArray(o.prog.cleared)){
-    const own={};for(const t of NUMS)if(isN(o.set.own?.[t])&&o.set.own[t]>0)own[t]=Math.min(maxOf(t),o.set.own[t]);
-    S.set={marks:o.set.marks,own,ob:o.set.ob};S.prog={cur:o.prog.cur,cleared:NUMS.filter(t=>o.prog.cleared.includes(t)),laps:+o.prog.laps||0};
-    S.dirty={set:1,prog:1};S.game=fresh();trend=S.game.target;
+(function() {
+  function at(n) {
+    n = Math.trunc(n) || 0;
+    return this[n < 0 ? this.length + n : n];
   }
-  change();record();flush();
-  return n?`${n}件の記録を取り込みました。${bad?`読めない${bad}件は飛ばしました。`:''}`:bad?'取り込める記録がありませんでした。':'新しい記録はありませんでした。すべて取り込み済みです。';
-}
-
-// ---- 盤面
-const ORD=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
-const pt=(r,a)=>{const x=(a-90)*Math.PI/180;return (r*Math.cos(x)).toFixed(1)+' '+(r*Math.sin(x)).toFixed(1)};
-const seg=(r1,r2,i,f)=>{const a=i*18-9,b=a+18;return `<path d="M${pt(r1,a)}A${r1} ${r1} 0 0 1 ${pt(r1,b)}L${pt(r2,b)}A${r2} ${r2} 0 0 0 ${pt(r2,a)}Z" fill="${f}" stroke="#8d8a80" stroke-width=".8"/>`};
-function boardSvg(t){
-  let h='<circle r="198" fill="#14120f"/>';
-  ORD.forEach((n,i)=>{const on=String(n)===t,e=i%2===0;
-    const one=on?'#fff4d2':e?'#1d1a16':'#7d745d', two=on?'#ff3344':e?'#6b1a22':'#14553a';
-    h+=seg(20,98,i,one)+seg(98,112,i,two)+seg(112,154,i,one)+seg(154,168,i,two);
-    const [x,y]=pt(183,i*18).split(' ');
-    h+=`<text x="${x}" y="${y}" dy=".36em" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="${on?30:20}" fill="${on?'#fff':'#a59d88'}">${n}</text>`});
-  const b=t==='B';
-  h+=`<circle r="20" fill="${b?'#ff3344':'#14553a'}" stroke="#8d8a80"/><circle r="9" fill="${b?'#fff4d2':'#6b1a22'}" stroke="#8d8a80"/>`;
-  if(b)h+='<circle r="27" fill="none" stroke="#fff4d2" stroke-width="4"/>';
-  return h;
-}
-function board(t){
-  $('brd').innerHTML=boardSvg(t);$('brd').setAttribute('aria-label','ダーツボード。狙いは'+name(t));
-}
-
-// ---- 描画
-let drawn='';
-function draw(){
-  const vs=S.tab==='v';$('app').hidden=vs;$('vs').hidden=!vs;$('tp').setAttribute('aria-pressed',!vs);$('tv').setAttribute('aria-pressed',vs);
-  $('open').hidden=vs;$('stop').hidden=!(vs&&S.vs&&!calc(S.vs).over);
-  const tc=todayCount();$('orec').textContent='記録 '+tc;$('orec').setAttribute('aria-label',`記録。今日のアワード${tc}回`);
-  if(vs)return vdraw();
-  const g=S.game,t=g.target,goal=goalOf(t),n=g.darts.length,score=sum(g.darts,g.ob),done=n>=D;
-  if(drawn!==t){board(t);drawn=t}
-  $('lad').innerHTML=NUMS.map(x=>`<button data-t="${x}" class="${x===t?'on ':''}${S.prog.cleared.includes(x)?'ok':''}" ${x===t?'aria-current="true"':''}><b class="n">${x==='B'?'BULL':x}</b><small class="n">${goalOf(x)}</small></button>`).join('');
-  $('goal').textContent=`${name(t)}で${goal}点`;
-  $('pts').textContent=score;
-  $('fill').style.width=Math.min(100,score/goal*100)+'%';
-  $('pace').style.left=`calc(${Math.min(100,n/D*100)}% - 1.5px)`;$('pace').hidden=!n||done;
-  const left=goal-score,rest=D-n,per=left/rest*3,top=t==='B'?50:t*3;
-  $('need').textContent=done?`${R}ラウンド終了`:left<=0?'目標クリア。最後まで伸ばしましょう':left>rest*top?`残り${left}点。今回は届きません`:
-    `残り${left}点。1ラウンド${Math.ceil(per)}点`+(t==='B'?'':`(${(Math.ceil(per/t*10)/10).toFixed(1)}マーク)`)+'で届きます';
-  // 3本投げ終えたら、次の1本を入れるまでそのラウンドを見せておく
-  const cur=n&&n%3===0?n/3-1:Math.floor(n/3);
-  $('rs').innerHTML=Array.from({length:R},(_,i)=>{const a=g.darts.slice(i*3,i*3+3);return `<div class="${i===cur?'on ':''}${award(a,g.ob)?'aw':''}"><small>${i+1}</small>${a.length?sum(a,g.ob):'–'}</div>`}).join('');
-  const now=g.darts.slice(cur*3,cur*3+3);
-  $('ds').innerHTML=[0,1,2].map(i=>now[i]?`<div>${label(now[i])}</div>`:'<div class="e"></div>').join('');
-  $('pad').hidden=done;$('res').hidden=!done;
-  if(!done){
-    const b=t==='B'?[['IB','インブル',50,'t'],['OB','アウターブル',g.ob,''],['M','ミス',0,'m']]:[['S'+t,'シングル',+t,''],['D'+t,'ダブル',t*2,''],['T'+t,'トリプル',t*3,'t'],['M','ミス',0,'m']];
-    const sig=t+g.ob;
-    if($('pad').dataset.sig!==sig){$('pad').dataset.sig=sig;$('pad').className=b.length===3?'three':'';
-      $('pad').innerHTML=b.map(([d,l,v,c])=>`<button data-d="${d}" class="${c}">${l}<small class="n">${v}</small></button>`).join('')+'<button class="u" id="undo">1本戻す</button>'}
-    $('undo').disabled=!n;
-  }else{
-    const ok=score>=goal,nx=nextOf(t,ok),stat=t==='B'?`ブル ${g.darts.filter(d=>d!=='M').length}本 / ${D}本`:`1ラウンド平均 ${(g.darts.reduce((s,d)=>s+mark(d),0)/R).toFixed(2)}マーク`;
-    const lap=ok&&NUMS.every(x=>x===t||S.prog.cleared.includes(x));
-    $('res').innerHTML=`<h2>${lap?'全ナンバー制覇!':ok?'クリア!':`あと${goal-score}点`}</h2><p>${stat}</p>`+
-      (ok?`<button class="go" data-a="next">${lap?'ブルから2周目へ'.replace('2',S.prog.laps+2):`次は${name(nx)}で${goalOf(nx)}点`}</button><button data-a="again">${name(t)}をもう一度</button>`
-         :`<button class="go" data-a="again">${name(t)}をもう一度</button><button data-a="next">${name(nx)}へ進む</button>`)+
-      '<button class="bk" data-a="undo">最後の1本を戻す</button>';
+  function add(o, k, f) {
+    if (!o[k]) Object.defineProperty(o, k, { value: f, writable: true, configurable: true });
   }
-}
-function nextOf(t,ok){
-  const c=new Set(S.prog.cleared);if(ok)c.add(t);
-  if(c.size===NUMS.length)return 'B';
-  const i=NUMS.indexOf(t);
-  for(let k=1;k<=NUMS.length;k++){const x=NUMS[(i+k)%NUMS.length];if(!c.has(x)&&x!==t)return x}
-  return t;
-}
-
-// ---- 操作
-const change=()=>{store();draw()};
-function hit(d){
-  const g=S.game;if(g.darts.length>=D)return;
-  g.darts.push(d);
-  if(g.darts.length===D){
-    const at=Date.now(),goal=goalOf(g.target),score=sum(g.darts,g.ob);
-    S.queue[g.id]={at,day:localDay(at),mode:'countup',target:g.target,goal,score,cleared:score>=goal,ob:g.ob,darts:[...g.darts]};
-  }
-  if(g.darts.length%3===0)shout(award(g.darts.slice(-3),g.ob));else shout();
-  change();flush();
-}
-function undo(){shout();
-  const g=S.game;if(!g.darts.length)return;
-  if(g.darts.length===D)S.queue[g.id]=null; // 保存済みの記録を取り消す
-  g.darts.pop();change();flush();
-}
-function go(t){S.prog.cur=t;S.game=fresh();S.dirty.prog=1;change();flush();scrollTo(0,0)}
-function after(a){
-  if(a==='undo')return undo();
-  const g=S.game,t=g.target,ok=sum(g.darts,g.ob)>=goalOf(t),nx=nextOf(t,ok);
-  if(ok&&!S.prog.cleared.includes(t))S.prog.cleared=[...S.prog.cleared,t];
-  if(S.prog.cleared.length===NUMS.length&&a==='next'){S.prog.cleared=[];S.prog.laps++}
-  go(a==='next'?nx:t);
-}
-$('pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.id==='undo'?undo():hit(b.dataset.d)};
-$('res').onclick=e=>{const b=e.target.closest('button');if(b)after(b.dataset.a)};
-let want=null;
-$('lad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=S.game.darts.length;
-  if(n>=D){const g=S.game;if(sum(g.darts,g.ob)>=goalOf(g.target)&&!S.prog.cleared.includes(g.target))S.prog.cleared=[...S.prog.cleared,g.target];return go(b.dataset.t)}
-  if(!n)return go(b.dataset.t);want=b.dataset.t;$('ask').showModal()};
-$('no').onclick=()=>$('ask').close();
-$('yes').onclick=()=>{
-  if(S.tab==='v'){const v=S.vs,c=calc(v);if(c.P.me.aw.length){S.queue[v.id]=JSON.parse(JSON.stringify(vdoc(v,c,{quit:true})));flush()}S.vs=null;$('ask').close();return change()}
-  $('ask').close();const g=S.game,at=Date.now();
-  if(awards(g).length)S.queue[g.id]={at,day:localDay(at),mode:'countup',target:g.target,goal:goalOf(g.target),score:sum(g.darts,g.ob),cleared:false,quit:true,ob:g.ob,darts:[...g.darts]};
-  go(want)};
-
-// ---- AIの投てき: 盤面の寸法どおりに、狙いのまわりへばらつかせる
-const AIMS=[[0,0]];ORD.forEach((n,i)=>[60,105,133,161].forEach(r=>{const a=(i*18-90)*Math.PI/180;AIMS.push([r*Math.cos(a),r*Math.sin(a)])}));
-const aimAt=(n,r)=>{const a=(ORD.indexOf(+n)*18-90)*Math.PI/180;return [r*Math.cos(a),r*Math.sin(a)]};
-function land(x,y){
-  const r=Math.hypot(x,y);if(r<9)return 'IB';if(r<20)return 'OB';if(r>=168)return 'M';
-  const n=ORD[Math.round(((Math.atan2(y,x)*180/Math.PI+90+360)%360)/18)%20];
-  return (r>=154?'D':r>=98&&r<112?'T':'S')+n;
-}
-const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
-const toss=([x,y],s)=>{const p=[x+gauss()*s,y+gauss()*s];return {d:land(...p),p}};
-const outOk=(d,out)=>out==='open'||(out==='master'?/^[DT]|B$/.test(d):/^D|^IB$/.test(d));
-const brains={};
-// 狙いごとの当たり方を試し投げで求め、01は残り点ごとに「上がるまでの本数」が最少の狙いを選ぶ
-function brain(lv,ob,out){
-  const key=[lv,ob,out].join();if(brains[key])return brains[key];
-  const s=LV[lv-1][0],dist=AIMS.map(a=>{const c={};for(let i=0;i<1500;i++){const d=toss(a,s).d;c[d]=(c[d]||0)+1/1500}return Object.entries(c).map(([d,p])=>[d,p,val(d,ob)])});
-  const ev=dist.map(c=>c.reduce((n,[,p,v])=>n+p*v,0)),top=ev.indexOf(Math.max(...ev));
-  const V=[0],best=[0];
-  if(out)for(let r=1;r<=701;r++){V[r]=1e6;best[r]=top;if(r===1&&out!=='open')continue;
-    dist.forEach((c,k)=>{let go=0,stay=0,bust=0;
-      for(const [d,p,v] of c){const q=r-v;if(!v)stay+=p;else if(q<0||(q===1&&out!=='open')||(q===0&&!outOk(d,out)))bust+=p;else go+=p*V[q]}
-      const e=stay+bust>.999?1e6:(1+go+bust)/(1-stay-bust);if(e<V[r]){V[r]=e;best[r]=k}})}
-  return brains[key]={s,top,best};
-}
-
-// [ばらつき, カウントアップ平均, クリケットの平均マーク] 平均は6万本の試し投げで測った値
-const LV=[[75,300,.4],[45,370,1],[34,410,1.5],[28,470,1.9],[24,530,2.2],[20,630,2.8],[17,730,3.3],[14.5,830,3.9],[12,960,4.7],[9.5,1100,5.7]];
-
-// ---- AI対戦。v.turns=[{p:'me'|'ai', d:[矢], h:[着弾点], end:確定}] から毎回すべて計算し直す
-const GN={cu:'カウントアップ','01':'01',cr:'クリケット'},CR=['20','19','18','17','16','15','B'],LIM={301:10,501:15,701:20};
-const vawd=(g,a,ob)=>{
-  if(a.length<3)return null;
-  const k=award(a,ob);
-  if(g!=='cr')return k==='bed'?(sum(a,ob)>150?'high':sum(a,ob)>=100?'low':null):k;
-  if(a.every(d=>/^T(1[5-9]|20)$/.test(d))&&new Set(a).size===3)return 'white';
-  return k==='high'||k==='low'||(k==='bed'&&+a[0].slice(1)<15)?null:k;
-};
-function calc(v){
-  const mk=()=>({score:v.game==='01'?v.start:0,m:Object.fromEntries(CR.map(k=>[k,0])),n:0,tot:0,mk:0,r:0,aw:[]}),P={me:mk(),ai:mk()};
-  let over=null,last=null;
-  const lim=v.game==='cu'?R:v.game==='cr'?15:LIM[v.start];
-  v.turns.forEach(t=>{
-    const a=P[t.p],o=P[t.p==='me'?'ai':'me'],from=a.score;let bust=false;a.r++;
-    for(const d of t.d){
-      a.n++;const x=val(d,v.ob);
-      if(v.game==='cu'){a.score+=x;a.tot+=x}
-      else if(v.game==='01'){const q=a.score-x;
-        if(q<0||(q===1&&v.out!=='open')||(q===0&&!outOk(d,v.out))){bust=true;a.score=from;break}
-        a.score=q;if(q===0){over=t.p;break}}
-      else{const k=/B$/.test(d)?'B':d.slice(1);let c=d==='IB'?2:d==='OB'?1:mark(d);
-        if(k in a.m&&c){const need=Math.min(c,3-a.m[k]);a.m[k]+=need;a.mk+=need;c-=need;if(c&&o.m[k]<3){a.score+=c*(k==='B'?25:+k);a.mk+=c}}
-        if(CR.every(k=>a.m[k]>=3)&&a.score>=o.score){over=t.p;break}}
-    }
-    if(v.game==='01'&&!bust)a.tot+=from-a.score;
-    const full=t.d.length===3||bust||over;last={t,bust,full,gain:Math.abs(a.score-from)};
-    const w=full&&!bust&&vawd(v.game,t.d,v.ob);if(w)a.aw.push(w);last.aw=w||null;
+  add(Array.prototype, "at", at);
+  add(Array.prototype, "flatMap", function(f) {
+    return Array.prototype.concat.apply([], this.map(f));
   });
-  if(!over&&last?.full&&P.me.r===lim&&P.ai.r===lim){
-    const {me,ai}=P,c=v.game==='01'?ai.score-me.score:me.score-ai.score||(v.game==='cr'?me.mk-ai.mk:0);over=c>0?'me':c<0?'ai':'draw'}
-  const cur=last&&!(last.full&&last.t.end)?last.t.p:last?(last.t.p==='me'?'ai':'me'):v.first;
-  return {P,over,last,cur,lim};
-}
-const vdoc=(v,c,x)=>({at:Date.now(),day:localDay(Date.now()),mode:'vs',game:v.game,start:v.start,out:v.out,lv:v.lv,first:v.first,ob:v.ob,score:c.P.me.score,opp:c.P.ai.score,win:c.over,aw:c.P.me.aw,n:c.P.me.n,darts:v.turns.filter(t=>t.p==='me').flatMap(t=>t.d),...x});
-const vlive=()=>{if(!S.vs)return null;const c=calc(S.vs);return c.over||!c.P.me.n?null:vdoc(S.vs,c,{quit:true})};
-const vnew=first=>{const o=S.vset;S.vs={id:newId(),game:o.game,start:o.start,out:o.out,lv:o.lv,first,ob:S.set.ob,turns:[]}};
-let aiT=0;
-const turnOf=(v,p)=>{let t=v.turns.at(-1);if(!t||t.end)v.turns.push(t={p,d:[],h:[]});return t};
-function vsettle(){const v=S.vs,c=calc(v);if(c.over&&!v.saved){v.saved=1;v.turns.at(-1).end=true;S.queue[v.id]=JSON.parse(JSON.stringify(vdoc(v,c)));flush()}}
-function vhit(d){
-  const v=S.vs,c=calc(v);if(c.over||c.cur!=='me'||(c.last?.t.p==='me'&&!c.last.t.end&&c.last.full))return;
-  turnOf(v,'me').d.push(d);const n=calc(v);if(n.last.full&&!n.over)v.turns.at(-1).end=true;shout(n.last.full?n.last.aw:null);vsettle();change();
-}
-function vundo(){
-  const v=S.vs;shout();clearTimeout(aiT);aiT=0;
-  if(v.saved){delete v.saved;S.queue[v.id]=null;flush()}
-  while(v.turns.length&&v.turns.at(-1).p==='ai')v.turns.pop();
-  const t=v.turns.at(-1);if(t){t.d.pop();delete t.end;if(!t.d.length)v.turns.pop()}
-  change();
-}
-// 点を取るか閉じるかは、点差と開いているナンバーで決める
-function aiAim(v,c){
-  const b=brain(v.lv,v.ob,v.game==='01'?v.out:null);
-  if(v.game==='cu')return AIMS[b.top];
-  if(v.game==='01')return AIMS[b.best[c.P.ai.score]];
-  const a=c.P.ai,o=c.P.me,open=CR.filter(k=>a.m[k]<3),pay=CR.filter(k=>a.m[k]>=3&&o.m[k]<3);
-  const k=pay.length&&(!open.length||a.score<o.score||(a.score===o.score&&pay[0]!=='B'&&+pay[0]>=+open[0]))?pay[0]:open[0];
-  return !k||k==='B'?[0,0]:aimAt(k,105);
-}
-function aiStep(){
-  aiT=0;const v=S.vs;if(S.tab!=='v'||!v||$('rec').open||$('ask').open)return;
-  let c=calc(v);if(c.over||c.cur!=='ai')return;
-  if(c.last?.t.p==='ai'&&!c.last.t.end&&c.last.full)c.last.t.end=true;
-  else{const x=toss(aiAim(v,c),LV[v.lv-1][0]),t=turnOf(v,'ai');t.d.push(x.d);t.h.push(x.p.map(n=>+n.toFixed(1)));vsettle()}
-  change();
-}
-const short=d=>d==='M'?'ミス':d==='IB'?'BULL':d==='OB'?'BULL':d[0]==='S'?d.slice(1):d;
-const marks=n=>`<svg viewBox="0 0 34 34" role="img" aria-label="${n}マーク" fill="none" stroke="#fbf1d9" stroke-width="3.5" stroke-linecap="round">${n>0?'<path d="M9 25L25 9"/>':''}${n>1?'<path d="M9 9L25 25"/>':''}${n>2?'<circle cx="17" cy="17" r="14"/>':''}</svg>`;
-const opts=(k,cur,a)=>`<div class="opt">${a.map(([v,l])=>`<button data-o="${k}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`;
-function vdraw(){
-  if(fl)return; // 押している間はボタンを描き直さない
-  const el=$('vs'),v=S.vs,o=S.vset;
-  if(!v){
-    const l=LV[o.lv-1];
-    el.innerHTML=`<div class="vset"><h2>AIと対戦</h2><h3>ゲーム</h3>${opts('game',o.game,Object.entries(GN))}`+
-      (o.game==='01'?`<h3>持ち点</h3>${opts('start',o.start,[[301,301],[501,501],[701,701]])}<h3>上がり方</h3>${opts('out',o.out,[['open','オープン'],['master','マスター'],['double','ダブル']])}<p>${{open:'どこに入れて0にしても上がりです。',master:'ダブル、トリプル、ブルで上がりです。',double:'ダブルかインブルで上がりです。'}[o.out]}</p>`:'')+
-      `<h3>AIの強さ</h3><div class="step"><button data-l="-1" aria-label="弱くする" ${o.lv<2?'disabled':''}>−</button><output class="n">Lv.${o.lv}</output><button data-l="1" aria-label="強くする" ${o.lv>9?'disabled':''}>+</button></div><p>${o.game==='cr'?`1ラウンド平均 約${l[2]}マークの腕前`:`カウントアップ平均 約${l[1]}点の腕前`}</p>`+
-      `<h3>先攻</h3>${opts('first',o.first,[['me','あなた'],['ai','AI']])}<button class="go2" data-a="start">対戦を始める</button></div>`;
-    return;
-  }
-  const c=calc(v),{me,ai}=c.P,l=c.last,wide=matchMedia('(min-width:900px) and (orientation:landscape)').matches;
-  const stat=a=>v.game==='cr'?`${(a.n?a.mk/a.n*3:0).toFixed(2)}マーク`:`平均${Math.round(a.n?a.tot/a.n*3:0)}点`;
-  const box=(p,n)=>`<div class="${!c.over&&c.cur===p?'on':''}"><p><b>${n}</b><span>${stat(c.P[p])}</span></p><b class="n">${c.P[p].score}</b></div>`;
-  const mine=c.cur==='me'&&!c.over;
-  const show=mine&&!(l?.t.p==='me'&&!l.t.end)?{d:[]}:l?.t||{d:[]};
-  const rd=Math.min(c.lim,c.over||!mine&&l?.t.p==='ai'||l&&!l.t.end?Math.max(me.r,ai.r):Math.min(me.r,ai.r)+1);
-  let h=`<div class="duo">${box('me','あなた')}${box('ai','AI Lv.'+v.lv)}</div>`+
-    `<div class="vd"><b>R${rd}/${c.lim}</b>${[0,1,2].map(i=>show.d[i]?`<span>${short(show.d[i])}</span>`:'<span class="e"></span>').join('')}</div>`;
-  const hits=(l?.t.p==='ai'?l.t.h:[]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#14120f" stroke-width="3"/>`).join('');
-  const svg='<svg id="vb" viewBox="-200 -200 400 400" role="img" aria-label="AIの着弾点"></svg>';
-  const any=v.turns.some(t=>t.p==='me'),undoB=c=>`<button class="${c}" data-a="undo" ${any?'':'disabled'}>1本戻す</button>`;
-  let body;
-  if(c.over){
-    body=`<div class="fin"><h2>${c.over==='me'?'勝ち!':c.over==='ai'?'負け':'引き分け'}</h2><p>${v.game==='01'?v.start:GN[v.game]} ・ あなた ${me.score} / AI ${ai.score} ・ ${stat(me)}</p><button class="next" data-a="again">もう一度(先攻を交代)</button><button data-a="setup">設定を変える</button>${l.t.p==='me'?'<button class="bk" data-a="undo">最後の1本を戻す</button>':''}</div>`;
-  }else if(!mine){
-    const my=l?.t.p==='me';
-    body=(wide?'':svg)+`<div class="inp"><p class="turn">${my?(l.bust?'バースト。このラウンドは0点です':`このラウンド ${l.gain}点。次はAI`):l?.bust?'AIはバースト':'AIが投げています'}</p>${undoB('u')}</div>`;
-  }else if(v.game==='cr'){
-    body=`<div class="inp">${crow(me,ai)}<div class="low" style="grid-template-columns:1fr 1fr"><button class="m" data-d="M">ミス</button>${undoB('u')}</div></div>`;
-  }else{
-    body=`<div class="inp"><p class="how"><span>タップ <b>シングル</b></span><span>フリック <b>↑トリプル ↓ダブル</b></span></p><div class="nums n">${Array.from({length:20},(_,i)=>`<button data-n="${20-i}" aria-label="${20-i}。上矢印でトリプル、下矢印でダブル">${20-i}</button>`).join('')}</div><div class="low"><button class="r" data-d="IB">インブル</button><button class="r" data-d="OB">アウター</button><button class="m" data-d="M">ミス</button>${undoB('u')}</div></div>`;
-  }
-  el.innerHTML=`<div class="play">${wide?svg:''}${h}${body}</div>`;
-  if($('vb')){$('vb').innerHTML=plain||(plain=boardSvg(''));$('vb').insertAdjacentHTML('beforeend',hits)}
-  if(!c.over&&c.cur==='ai'&&!aiT){const full=l?.t.p==='ai'&&!l.t.end&&l.full;aiT=setTimeout(aiStep,l?.t.p==='me'?1500:full?1300:750)}
-}
-let plain='';
-function crow(me,ai){
-  return '<div class="cr h"><span>自分</span><span></span><span></span><span></span><span>AI</span></div>'+CR.map(k=>{
-    const dead=me.m[k]>=3&&ai.m[k]>=3,b=k==='B'?[['OB','BULL'],['IB','インブル']]:[['S'+k,k],['D'+k,'D'+k],['T'+k,'T'+k]];
-    return `<div class="cr ${dead?'x':''}">${marks(me.m[k])}${b.map(([d,l],i)=>`<button class="${k==='B'?'':'n'}" ${k==='B'&&i?'style="grid-column:3/5"':''} data-d="${d}">${l}</button>`).join('')}${marks(ai.m[k])}</div>`}).join('');
-}
-$('vs').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;const {o,v,l,a,d,n}=b.dataset;
-  if(o)S.vset={...S.vset,[o]:o==='start'?+v:v};
-  else if(l)S.vset={...S.vset,lv:Math.min(10,Math.max(1,S.vset.lv+ +l))};
-  else if(d)return vhit(d);
-  else if(n)return e.detail===0?vhit('S'+n):undefined; // 指とマウスは下のフリック処理で受ける
-  else if(a==='start')vnew(S.vset.first);
-  else if(a==='again')vnew(S.vs.first==='me'?'ai':'me');
-  else if(a==='setup')S.vs=null;
-  else if(a==='undo')return vundo();
-  change();if(a)scrollTo(0,0);
-};
-// ---- 数字のフリック入力: 押して離せばシングル、上でトリプル、下でダブル
-let fl=null;
-const flick=y=>{const d=y-fl.y;return d<-18?'T':d>18?'D':'S'};
-function peek(){
-  const b=$('fk'),q=fl.r;b.textContent=(fl.m==='S'?'':fl.m)+fl.n;b.className='n '+fl.m;b.hidden=false;
-  b.style.left=Math.min(innerWidth-62,Math.max(62,q.left+q.width/2))+'px';b.style.top=Math.max(84,q.top-14)+'px';
-}
-$('vs').addEventListener('pointerdown',e=>{
-  const b=e.target.closest('[data-n]');if(!b||fl||e.button)return;
-  fl={id:e.pointerId,y:e.clientY,n:b.dataset.n,m:'S',r:b.getBoundingClientRect()};peek();
-});
-addEventListener('pointermove',e=>{if(fl?.id===e.pointerId){const m=flick(e.clientY);if(m!==fl.m){fl.m=m;peek()}}});
-const lift=ok=>e=>{if(fl?.id!==e.pointerId)return;const d=flick(e.clientY)+fl.n;fl=null;$('fk').hidden=true;ok?vhit(d):draw()};
-addEventListener('pointerup',lift(true));addEventListener('pointercancel',lift(false));
-$('vs').addEventListener('keydown',e=>{const n=e.target.dataset?.n,m={ArrowUp:'T',ArrowDown:'D'}[e.key];if(n&&m){e.preventDefault();vhit(m+n)}});
-const tab=t=>{shout();clearTimeout(aiT);aiT=0;S.tab=t;change();scrollTo(0,0)};
-$('tp').onclick=()=>tab('p');$('tv').onclick=()=>tab('v');
-$('stop').onclick=()=>{want=null;clearTimeout(aiT);aiT=0;$('ask').showModal()};
-$('ask').onclose=()=>draw();
-matchMedia('(min-width:900px) and (orientation:landscape)').addEventListener('change',()=>draw());
-
-// ---- 記録の画面
-let day,trend,pick=null,pts=[];
-const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const jp=d=>{const [y,m,n]=d.split('-').map(Number);return `${m}月${n}日(${'日月火水木金土'[new Date(y,m-1,n).getDay()]})`};
-const hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
-function record(){
-  if(!$('rec').open)return;
-  const all=games(),today=localDay(Date.now()),days=[...new Set([...all.map(g=>g.day),today])].sort();
-  if(!days.includes(day))day=today;
-  const i=days.indexOf(day),L=all.filter(g=>g.day===day),A=L.flatMap(awards),F=L.filter(g=>!g.quit&&g.mode!=='vs'),W=L.filter(g=>!g.quit&&g.mode==='vs');
-  $('dd').textContent=jp(day)+(day===today?' 今日':'');$('dp').disabled=i<=0;$('dx').disabled=i>=days.length-1;
-  $('dp').onclick=()=>{day=days[i-1];record()};$('dx').onclick=()=>{day=days[i+1];record()};
-  $('tot').textContent=A.length;
-  $('sum').textContent=`アワード合計 ・ ${F.length+W.length}ゲーム ・ ${L.reduce((n,g)=>n+(g.n??g.darts.length),0)}本`;
-  $('aws').innerHTML=Object.entries(AW).map(([k,[l]])=>{const c=A.filter(x=>x===k).length;return `<div class="${c?'':'z'}">${l}<b class="n">${c}</b></div>`}).join('');
-  $('gms').innerHTML=(F.length?'<h3>この日のゲーム</h3>':'')+[...F].reverse().map(g=>`<div class="gm"><span>${hm(g.at)}</span><b class="n">${g.target==='B'?'BULL':esc(g.target)}</b><span><b class="n">${+g.score}</b> / 目標${+g.goal}</span><span>${g.cleared?'✓ クリア':'未達'}</span></div>`).join('');
-  const wl=['cu','01','cr'].map(k=>[k,all.filter(g=>g.mode==='vs'&&!g.quit&&g.game===k)]).filter(x=>x[1].length);
-  $('vss').innerHTML=wl.length?'<h3>AI対戦</h3>'+[...W].reverse().map(g=>`<div class="vr"><span>${hm(g.at)}</span><span>${g.game==='01'?+g.start:GN[g.game]} Lv.${+g.lv} <b class="n">${+g.score} – ${+g.opp}</b></span><span>${g.win==='me'?'✓ 勝ち':g.win==='ai'?'負け':'引き分け'}</span></div>`).join('')+
-    `<p style="margin-top:8px">通算: ${wl.map(([k,a])=>`${GN[k]} ${a.filter(g=>g.win==='me').length}勝${a.filter(g=>g.win==='ai').length}敗`).join(' ・ ')}</p>`:'';
-  $('chips').innerHTML=NUMS.map(t=>`<button data-t="${t}" class="${t===trend?'on':''}" aria-pressed="${t===trend}">${t==='B'?'BULL':t}</button>`).join('');
-  chart(all);
-  const rows=days.map(d=>[d,all.filter(g=>g.day===d).flatMap(awards).length]).reverse().slice(0,14),mx=Math.max(1,...rows.map(x=>x[1]));
-  $('dys').innerHTML=rows.map(([d,n])=>`<button class="dy ${d===day?'on':''}" data-d="${esc(d)}"><span>${jp(d)}</span><span><i style="width:${n/mx*100}%"></i></span><span class="n">${n}</span></button>`).join('');
-}
-function chart(all=games()){
-  const el=$('ch'),W=el.clientWidth,H=el.clientHeight,a=all.filter(g=>!g.quit&&g.mode!=='vs'&&g.target===trend).slice(-30);
-  pts=[];if(!W)return;
-  if(!a.length){el.innerHTML='';$('tip').textContent=`${name(trend)}の記録はまだありません。1ゲーム終えるとここに出ます。`;return}
-  if(pick===null||pick>=a.length)pick=a.length-1;
-  const goal=goalOf(trend),top=Math.max(goal,...a.map(g=>g.score))*1.12,st=top>900?400:top>450?200:100;
-  const l=44,rt=14,b=24,y=v=>H-b-(v/top)*(H-b-8),x=i=>a.length<2?(l+W-rt)/2:l+8+i*(W-rt-l-16)/(a.length-1);
-  let h='';for(let v=0;v<=top;v+=st)h+=`<path d="M${l} ${y(v)}H${W-rt}" stroke="#d6c396"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
-  h+=`<path d="M${l} ${y(goal)}H${W-rt}" stroke="#4a4335" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${l+4}" y="${y(goal)-6}">今の目標 ${goal}</text>`;
-  pts=a.map((g,i)=>[x(i),y(g.score)]);
-  h+=`<path d="M${pts.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#c91f2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-  h+=`<path d="M${pts[pick][0]} 8V${H-b}" stroke="#14120f"/>`+pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===pick?7:4.5}" fill="#c91f2e" stroke="#f5e6c2" stroke-width="2"/>`).join('');
-  const sd=g=>{const [,m,n]=g.day.split('-');return +m+'/'+ +n};
-  h+=a.length<2?`<text x="${x(0)}" y="${H-5}" text-anchor="middle">${sd(a[0])}</text>`:`<text x="${l}" y="${H-5}">${sd(a[0])}</text><text x="${W-rt}" y="${H-5}" text-anchor="end">${sd(a.at(-1))}</text>`;
-  el.innerHTML=h;
-  const g=a[pick],av=Math.round(a.reduce((n,g)=>n+g.score,0)/a.length);
-  $('tip').innerHTML=`<b class="n">${+g.score}</b>${jp(g.day)} ${hm(g.at)}${pick===a.length-1?' 最新':''} ・ 平均${av} ・ 最高${Math.max(...a.map(g=>g.score))}`;
-}
-const near=e=>{if(!pts.length)return;const x=e.clientX-$('ch').getBoundingClientRect().left;let k=0;pts.forEach((p,i)=>{if(Math.abs(p[0]-x)<Math.abs(pts[k][0]-x))k=i});if(k!==pick){pick=k;chart()}};
-$('ch').onpointermove=near;$('ch').onpointerdown=near;
-$('ch').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&pts[pick+d]){e.preventDefault();pick+=d;chart()}};
-$('chips').onclick=e=>{const t=e.target.closest('button')?.dataset.t;if(t){trend=t;pick=null;record()}};
-$('dys').onclick=e=>{const d=e.target.closest('button')?.dataset.d;if(d){day=d;record();$('rec').scrollTo(0,0)}};
-$('orec').onclick=()=>{shout();$('xm').textContent='';day=localDay(Date.now());trend=S.game.target;pick=null;clearTimeout(aiT);aiT=0;$('rec').showModal();$('rec').scrollTo(0,0);record()};
-$('xo').onclick=async()=>{const t=pack(),n=Object.keys(kept()).length;
-  try{await navigator.clipboard.writeText(t);$('xm').textContent=`${n}件の記録をコピーしました。`}
-  catch{$('xt').value=t;$('xt').focus();$('xt').select();$('xm').textContent='上の文字をすべて選んでコピーしてください。'}};
-$('xi').onclick=()=>{if(!$('xt').value.trim())return $('xm').textContent='先に、コピーした記録を貼り付けてください。';$('xm').textContent=unpack($('xt').value);$('xt').value=''};
-$('crec').onclick=()=>$('rec').close();$('rec').onclose=()=>draw();
-const ro=new ResizeObserver(()=>{if($('rec').open)chart()});ro.observe($('ch'));
-
-// ---- 設定
-function rows(){
-  $('mk').textContent=S.set.marks.toFixed(1);$('ob').value=S.set.ob;
-  $('rows').innerHTML=NUMS.map(t=>`<div class="row"><b class="n">${t==='B'?'BULL':t}</b><input id="g${t}" type="number" inputmode="numeric" min="1" max="${maxOf(t)}" aria-label="${name(t)}の目標点" value="${goalOf(t)}"><span id="e${t}"></span></div>`).join('');eq();
-}
-const eq=()=>NUMS.forEach(t=>$('e'+t).textContent=t==='B'?`${(goalOf(t)/50/R).toFixed(1)}本/ラウンド`:`${(goalOf(t)/t/R).toFixed(1)}マーク/ラウンド`);
-const saveSet=()=>{S.dirty.set=1;change();flush()};
-const step=d=>{S.set.marks=Math.min(9,Math.max(.5,S.set.marks+d));S.set.own=S.set.own.B?{B:S.set.own.B}:{};rows();saveSet()};
-$('dn').onclick=()=>step(-.5);$('up').onclick=()=>step(.5);
-$('rows').addEventListener('change',e=>{const t=e.target.id.slice(1),v=Math.round(+e.target.value);
-  if(v>0)S.set.own={...S.set.own,[t]:Math.min(maxOf(t),v)};e.target.value=goalOf(t);eq();saveSet()});
-$('ob').onchange=()=>{S.set.ob=+$('ob').value;if(!S.game.darts.length)S.game.ob=S.set.ob;saveSet()};
-$('open').onclick=()=>{rows();$('set').showModal()};
-$('cls').onclick=()=>$('set').close();
-
-// ---- iPadとスマホで共有する保存先
-const say=t=>{$('sync').textContent=t};
-async function flush(){
-  if(!window.claude){for(const k in S.queue)if(!S.queue[k])delete S.queue[k];return store()} // Claudeの外では端末の中が保存先
-  if(!db||busy)return;busy=true;
-  try{
-    for(;;){
-      const id=Object.keys(S.queue)[0];
-      if(id){const v=S.queue[id],r=db.doc('games/'+id);v?await r.set(v):await r.delete();if(S.queue[id]===v){delete S.queue[id];v?G[id]=v:delete G[id]}store();continue}
-      const k=Object.keys(S.dirty).find(x=>S.dirty[x]);if(!k)break;
-      S.dirty[k]=0;try{await db.doc('state/'+k).set(JSON.parse(JSON.stringify(S[k])))}catch(e){S.dirty[k]=1;throw e}
-      store();
+  add(Object, "hasOwn", function(o, k) {
+    return Object.prototype.hasOwnProperty.call(o, k);
+  });
+  add(Object, "fromEntries", function(a) {
+    var o = {};
+    Array.from(a).forEach(function(e) {
+      o[e[0]] = e[1];
+    });
+    return o;
+  });
+  if (!window.ResizeObserver) window.ResizeObserver = function(f) {
+    this.observe = function() {
+      addEventListener("resize", f);
+    };
+  };
+  if (!(window.HTMLDialogElement && HTMLDialogElement.prototype.showModal)) document.querySelectorAll("dialog").forEach(function(d) {
+    var dim;
+    d.className += " old";
+    d.setAttribute("role", "dialog");
+    if (!("open" in d)) Object.defineProperty(d, "open", { get: function() {
+      return d.hasAttribute("open");
+    } });
+    d.showModal = function() {
+      if (d.open) return;
+      d.setAttribute("open", "");
+      dim = document.createElement("div");
+      dim.id = "dim";
+      document.body.appendChild(dim);
+    };
+    d.close = function() {
+      if (!d.open) return;
+      d.removeAttribute("open");
+      if (dim) dim.remove();
+      if (d.onclose) d.onclose();
+    };
+  });
+})();
+</script>
+<script>
+(() => {
+  var _a, _b, _c;
+  const $ = (i) => document.getElementById(i), NUMS = ["B", "15", "16", "17", "18", "19", "20"], R = 8, D = R * 3, KEY = "darts-countup-v1";
+  const name = (t) => t === "B" ? "ブル" : t;
+  let S = { set: { marks: 5, own: { B: 1e3 }, ob: 50 }, prog: { cur: "B", cleared: [], laps: 0 }, game: null, queue: {}, dirty: {}, tab: "p", vs: null, vset: { game: "cu", start: 501, out: "open", lv: 4, first: "me" } }, db = null, busy = false;
+  const store = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+    } catch {
+      if (!db) $("sync").textContent = "保存できません";
     }
-    say('保存済み');
-  }catch{say('未送信あり。この端末に保存中')}
-  busy=false;
-}
-async function connect(){
-  try{db=await window.claude?.use?.('db')}catch{}
-  if(!db)return;
-  const take=(k,ok)=>db.doc('state/'+k).onSnapshot(s=>{
-    if(!s.exists||S.dirty[k]||s.metadata?.fromCache)return;
-    const v=JSON.parse(JSON.stringify(s.data()));if(!ok(v)||JSON.stringify(v)===JSON.stringify(S[k]))return;
-    S[k]=v;
-    if(!S.game.darts.length&&(S.game.target!==S.prog.cur||S.game.ob!==S.set.ob))S.game=fresh();
-    if(k==='set'&&$('set').open&&!$('rows').contains(document.activeElement))rows();
+  };
+  const maxOf = (t) => t === "B" ? D * 50 : D * 3 * t;
+  const goalOf = (t) => {
+    var _a2;
+    return (_a2 = S.set.own[t]) != null ? _a2 : t === "B" ? 1e3 : Math.round(t * S.set.marks * R);
+  };
+  const val = (d, ob) => d === "M" ? 0 : d === "IB" ? 50 : d === "OB" ? ob : { S: 1, D: 2, T: 3 }[d[0]] * d.slice(1);
+  const mark = (d) => ({ S: 1, D: 2, T: 3 })[d[0]] || 0;
+  const label = (d) => d === "M" ? "ミス" : d === "IB" ? "インブル" : d === "OB" ? "アウター" : { S: "シングル", D: "ダブル", T: "トリプル" }[d[0]];
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const fresh = () => ({ id: newId(), target: S.prog.cur, ob: S.set.ob, darts: [] });
+  const sum = (a, ob) => a.reduce((s, d) => s + val(d, ob), 0);
+  const localDay = (t) => {
+    const d = new Date(t);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  };
+  const AW = { black: ["スリーインザブラック", "3 IN THE BLACK"], hat: ["ハットトリック", "HAT TRICK"], t80: ["トン80", "TON 80"], bed: ["スリーインザベッド", "3 IN A BED"], high: ["ハイトン", "HIGH TON"], low: ["ロートン", "LOW TON"], white: ["ホワイトホース", "WHITE HORSE"] };
+  function award(a, ob) {
+    if (a.length < 3) return null;
+    if (a.every((d) => d === "IB")) return "black";
+    if (a.every((d) => d === "IB" || d === "OB")) return "hat";
+    if (a.every((d) => d === "T20")) return "t80";
+    if (/^[DT]/.test(a[0]) && a.every((d) => d === a[0])) return "bed";
+    const v = sum(a, ob);
+    return v > 150 ? "high" : v >= 100 ? "low" : null;
+  }
+  const awards = (g) => Array.isArray(g.aw) ? g.aw.filter((k) => AW[k]) : Array.from({ length: Math.floor(g.darts.length / 3) }, (_, i) => award(g.darts.slice(i * 3, i * 3 + 3), g.ob)).filter(Boolean);
+  let G = {};
+  const live = () => S.game.darts.length && S.game.darts.length < D ? { ...S.game, at: Date.now(), day: localDay(Date.now()), quit: true, live: true } : null;
+  const kept = () => {
+    const m = { ...G };
+    for (const k in S.queue) S.queue[k] ? m[k] = S.queue[k] : delete m[k];
+    return m;
+  };
+  function games() {
+    const m = kept();
+    const l = live(), w = vlive(), a = Object.values(m).filter((g) => Array.isArray(g.darts) && g.day);
+    if (l) a.push(l);
+    if (w) a.push(w);
+    return a.sort((x, y) => x.at - y.at);
+  }
+  const todayCount = () => {
+    const d = localDay(Date.now());
+    return games().filter((g) => g.day === d).reduce((n, g) => n + awards(g).length, 0);
+  };
+  let awT;
+  function shout(k) {
+    clearTimeout(awT);
+    $("aw").hidden = true;
+    if (!k) return;
+    void $("aw").offsetWidth;
+    $("aw").textContent = AW[k][1];
+    $("aw").hidden = false;
+    awT = setTimeout(() => $("aw").hidden = true, 1600);
+  }
+  const isN = (v) => typeof v === "number" && isFinite(v), DART = /^(M|IB|OB|[SDT]([1-9]|1\d|20))$/;
+  const okGame = (g) => g && isN(g.at) && /^\d{4}-\d\d-\d\d$/.test(g.day) && isN(g.score) && isN(g.ob) && Array.isArray(g.darts) && g.darts.length < 200 && g.darts.every((d) => DART.test(d)) && (g.mode === "countup" ? NUMS.includes(g.target) && isN(g.goal) : g.mode === "vs" && Object.hasOwn(GN, g.game) && isN(g.opp) && isN(g.lv) && isN(g.n) && Array.isArray(g.aw));
+  const pack = () => JSON.stringify({ app: "darts-practice", v: 1, games: kept(), set: S.set, prog: S.prog });
+  function unpack(text) {
+    var _a2, _b2, _c2;
+    let o;
+    try {
+      o = JSON.parse(text.trim());
+    } catch {
+      return "読み取れませんでした。「記録をコピー」からやり直してください。";
+    }
+    if ((o == null ? void 0 : o.app) !== "darts-practice" || !o.games) return "このアプリの記録ではないようです。";
+    const have = kept(), first = !Object.keys(have).length;
+    let n = 0, bad = 0;
+    for (const [k, g] of Object.entries(o.games)) {
+      if (!/^[a-z0-9]{1,40}$/.test(k) || !okGame(g)) {
+        bad++;
+        continue;
+      }
+      if (!have[k]) {
+        S.queue[k] = g;
+        n++;
+      }
+    }
+    if (first && n && !S.game.darts.length && ((_a2 = o.set) == null ? void 0 : _a2.marks) > 0 && o.set.marks <= 9 && [25, 50].includes(o.set.ob) && NUMS.includes((_b2 = o.prog) == null ? void 0 : _b2.cur) && Array.isArray(o.prog.cleared)) {
+      const own = {};
+      for (const t of NUMS) if (isN((_c2 = o.set.own) == null ? void 0 : _c2[t]) && o.set.own[t] > 0) own[t] = Math.min(maxOf(t), o.set.own[t]);
+      S.set = { marks: o.set.marks, own, ob: o.set.ob };
+      S.prog = { cur: o.prog.cur, cleared: NUMS.filter((t) => o.prog.cleared.includes(t)), laps: +o.prog.laps || 0 };
+      S.dirty = { set: 1, prog: 1 };
+      S.game = fresh();
+      trend = S.game.target;
+    }
     change();
-  },()=>say('この端末に保存'));
-  take('set',v=>v.marks>0&&v.own&&v.ob);take('prog',v=>NUMS.includes(v.cur)&&Array.isArray(v.cleared));
-  db.collection('games').orderBy('at','desc').limit(1000).onSnapshot(s=>{
-    G=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));draw();record();
-  },()=>say('記録を読み込めません'));
-  flush();
-}
-addEventListener('online',flush);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){flush();awake()}});
-const awake=async()=>{try{await navigator.wakeLock?.request('screen')}catch{}};
-addEventListener('pointerdown',awake,{once:true});
-
-function start(d){
-  let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
-  if(o?.set&&o.prog)S={...S,...o};
-  if(!S.game)S.game=fresh();
-  if(S.vs?.turns.length){const l=calc(S.vs).last;if(l.t.p==='me'&&l.full)l.t.end=true}
-  draw();connect();
-}
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
-hot?.ready?hot.ready(start):start(hot?.data??{});
-}
+    record();
+    flush();
+    return n ? `${n}件の記録を取り込みました。${bad ? `読めない${bad}件は飛ばしました。` : ""}` : bad ? "取り込める記録がありませんでした。" : "新しい記録はありませんでした。すべて取り込み済みです。";
+  }
+  const ORD = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
+  const pt = (r, a) => {
+    const x = (a - 90) * Math.PI / 180;
+    return (r * Math.cos(x)).toFixed(1) + " " + (r * Math.sin(x)).toFixed(1);
+  };
+  const seg = (r1, r2, i, f) => {
+    const a = i * 18 - 9, b = a + 18;
+    return `<path d="M${pt(r1, a)}A${r1} ${r1} 0 0 1 ${pt(r1, b)}L${pt(r2, b)}A${r2} ${r2} 0 0 0 ${pt(r2, a)}Z" fill="${f}" stroke="#8d8a80" stroke-width=".8"/>`;
+  };
+  function boardSvg(t) {
+    let h = '<circle r="198" fill="#14120f"/>';
+    ORD.forEach((n, i) => {
+      const on = String(n) === t, e = i % 2 === 0;
+      const one = on ? "#fff4d2" : e ? "#1d1a16" : "#7d745d", two = on ? "#ff3344" : e ? "#6b1a22" : "#14553a";
+      h += seg(20, 98, i, one) + seg(98, 112, i, two) + seg(112, 154, i, one) + seg(154, 168, i, two);
+      const [x, y] = pt(183, i * 18).split(" ");
+      h += `<text x="${x}" y="${y}" dy=".36em" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="${on ? 30 : 20}" fill="${on ? "#fff" : "#a59d88"}">${n}</text>`;
+    });
+    const b = t === "B";
+    h += `<circle r="20" fill="${b ? "#ff3344" : "#14553a"}" stroke="#8d8a80"/><circle r="9" fill="${b ? "#fff4d2" : "#6b1a22"}" stroke="#8d8a80"/>`;
+    if (b) h += '<circle r="27" fill="none" stroke="#fff4d2" stroke-width="4"/>';
+    return h;
+  }
+  function board(t) {
+    $("brd").innerHTML = boardSvg(t);
+    $("brd").setAttribute("aria-label", "ダーツボード。狙いは" + name(t));
+  }
+  let drawn = "";
+  function draw() {
+    const vs = S.tab === "v";
+    $("app").hidden = vs;
+    $("vs").hidden = !vs;
+    $("tp").setAttribute("aria-pressed", !vs);
+    $("tv").setAttribute("aria-pressed", vs);
+    $("open").hidden = vs;
+    $("stop").hidden = !(vs && S.vs && !calc(S.vs).over);
+    const tc = todayCount();
+    $("orec").textContent = "記録 " + tc;
+    $("orec").setAttribute("aria-label", `記録。今日のアワード${tc}回`);
+    if (vs) return vdraw();
+    const g = S.game, t = g.target, goal = goalOf(t), n = g.darts.length, score = sum(g.darts, g.ob), done = n >= D;
+    if (drawn !== t) {
+      board(t);
+      drawn = t;
+    }
+    $("lad").innerHTML = NUMS.map((x) => `<button data-t="${x}" class="${x === t ? "on " : ""}${S.prog.cleared.includes(x) ? "ok" : ""}" ${x === t ? 'aria-current="true"' : ""}><b class="n">${x === "B" ? "BULL" : x}</b><small class="n">${goalOf(x)}</small></button>`).join("");
+    $("goal").textContent = `${name(t)}で${goal}点`;
+    $("pts").textContent = score;
+    $("fill").style.width = Math.min(100, score / goal * 100) + "%";
+    $("pace").style.left = `calc(${Math.min(100, n / D * 100)}% - 1.5px)`;
+    $("pace").hidden = !n || done;
+    const left = goal - score, rest = D - n, per = left / rest * 3, top = t === "B" ? 50 : t * 3;
+    $("need").textContent = done ? `${R}ラウンド終了` : left <= 0 ? "目標クリア。最後まで伸ばしましょう" : left > rest * top ? `残り${left}点。今回は届きません` : `残り${left}点。1ラウンド${Math.ceil(per)}点` + (t === "B" ? "" : `(${(Math.ceil(per / t * 10) / 10).toFixed(1)}マーク)`) + "で届きます";
+    const cur = n && n % 3 === 0 ? n / 3 - 1 : Math.floor(n / 3);
+    $("rs").innerHTML = Array.from({ length: R }, (_, i) => {
+      const a = g.darts.slice(i * 3, i * 3 + 3);
+      return `<div class="${i === cur ? "on " : ""}${award(a, g.ob) ? "aw" : ""}"><small>${i + 1}</small>${a.length ? sum(a, g.ob) : "–"}</div>`;
+    }).join("");
+    const now = g.darts.slice(cur * 3, cur * 3 + 3);
+    $("ds").innerHTML = [0, 1, 2].map((i) => now[i] ? `<div>${label(now[i])}</div>` : '<div class="e"></div>').join("");
+    $("pad").hidden = done;
+    $("res").hidden = !done;
+    if (!done) {
+      const b = t === "B" ? [["IB", "インブル", 50, "t"], ["OB", "アウターブル", g.ob, ""], ["M", "ミス", 0, "m"]] : [["S" + t, "シングル", +t, ""], ["D" + t, "ダブル", t * 2, ""], ["T" + t, "トリプル", t * 3, "t"], ["M", "ミス", 0, "m"]];
+      const sig = t + g.ob;
+      if ($("pad").dataset.sig !== sig) {
+        $("pad").dataset.sig = sig;
+        $("pad").className = b.length === 3 ? "three" : "";
+        $("pad").innerHTML = b.map(([d, l, v, c]) => `<button data-d="${d}" class="${c}">${l}<small class="n">${v}</small></button>`).join("") + '<button class="u" id="undo">1本戻す</button>';
+      }
+      $("undo").disabled = !n;
+    } else {
+      const ok = score >= goal, nx = nextOf(t, ok), stat = t === "B" ? `ブル ${g.darts.filter((d) => d !== "M").length}本 / ${D}本` : `1ラウンド平均 ${(g.darts.reduce((s, d) => s + mark(d), 0) / R).toFixed(2)}マーク`;
+      const lap = ok && NUMS.every((x) => x === t || S.prog.cleared.includes(x));
+      $("res").innerHTML = `<h2>${lap ? "全ナンバー制覇!" : ok ? "クリア!" : `あと${goal - score}点`}</h2><p>${stat}</p>` + (ok ? `<button class="go" data-a="next">${lap ? "ブルから2周目へ".replace("2", S.prog.laps + 2) : `次は${name(nx)}で${goalOf(nx)}点`}</button><button data-a="again">${name(t)}をもう一度</button>` : `<button class="go" data-a="again">${name(t)}をもう一度</button><button data-a="next">${name(nx)}へ進む</button>`) + '<button class="bk" data-a="undo">最後の1本を戻す</button>';
+    }
+  }
+  function nextOf(t, ok) {
+    const c = new Set(S.prog.cleared);
+    if (ok) c.add(t);
+    if (c.size === NUMS.length) return "B";
+    const i = NUMS.indexOf(t);
+    for (let k = 1; k <= NUMS.length; k++) {
+      const x = NUMS[(i + k) % NUMS.length];
+      if (!c.has(x) && x !== t) return x;
+    }
+    return t;
+  }
+  const change = () => {
+    store();
+    draw();
+  };
+  function hit(d) {
+    const g = S.game;
+    if (g.darts.length >= D) return;
+    g.darts.push(d);
+    if (g.darts.length === D) {
+      const at = Date.now(), goal = goalOf(g.target), score = sum(g.darts, g.ob);
+      S.queue[g.id] = { at, day: localDay(at), mode: "countup", target: g.target, goal, score, cleared: score >= goal, ob: g.ob, darts: [...g.darts] };
+    }
+    if (g.darts.length % 3 === 0) shout(award(g.darts.slice(-3), g.ob));
+    else shout();
+    change();
+    flush();
+  }
+  function undo() {
+    shout();
+    const g = S.game;
+    if (!g.darts.length) return;
+    if (g.darts.length === D) S.queue[g.id] = null;
+    g.darts.pop();
+    change();
+    flush();
+  }
+  function go(t) {
+    S.prog.cur = t;
+    S.game = fresh();
+    S.dirty.prog = 1;
+    change();
+    flush();
+    scrollTo(0, 0);
+  }
+  function after(a) {
+    if (a === "undo") return undo();
+    const g = S.game, t = g.target, ok = sum(g.darts, g.ob) >= goalOf(t), nx = nextOf(t, ok);
+    if (ok && !S.prog.cleared.includes(t)) S.prog.cleared = [...S.prog.cleared, t];
+    if (S.prog.cleared.length === NUMS.length && a === "next") {
+      S.prog.cleared = [];
+      S.prog.laps++;
+    }
+    go(a === "next" ? nx : t);
+  }
+  $("pad").onclick = (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    b.id === "undo" ? undo() : hit(b.dataset.d);
+  };
+  $("res").onclick = (e) => {
+    const b = e.target.closest("button");
+    if (b) after(b.dataset.a);
+  };
+  let want = null;
+  $("lad").onclick = (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const n = S.game.darts.length;
+    if (n >= D) {
+      const g = S.game;
+      if (sum(g.darts, g.ob) >= goalOf(g.target) && !S.prog.cleared.includes(g.target)) S.prog.cleared = [...S.prog.cleared, g.target];
+      return go(b.dataset.t);
+    }
+    if (!n) return go(b.dataset.t);
+    want = b.dataset.t;
+    $("ask").showModal();
+  };
+  $("no").onclick = () => $("ask").close();
+  $("yes").onclick = () => {
+    if (S.tab === "v") {
+      const v = S.vs, c = calc(v);
+      if (c.P.me.aw.length) {
+        S.queue[v.id] = JSON.parse(JSON.stringify(vdoc(v, c, { quit: true })));
+        flush();
+      }
+      S.vs = null;
+      $("ask").close();
+      return change();
+    }
+    $("ask").close();
+    const g = S.game, at = Date.now();
+    if (awards(g).length) S.queue[g.id] = { at, day: localDay(at), mode: "countup", target: g.target, goal: goalOf(g.target), score: sum(g.darts, g.ob), cleared: false, quit: true, ob: g.ob, darts: [...g.darts] };
+    go(want);
+  };
+  const AIMS = [[0, 0]];
+  ORD.forEach((n, i) => [60, 105, 133, 161].forEach((r) => {
+    const a = (i * 18 - 90) * Math.PI / 180;
+    AIMS.push([r * Math.cos(a), r * Math.sin(a)]);
+  }));
+  const aimAt = (n, r) => {
+    const a = (ORD.indexOf(+n) * 18 - 90) * Math.PI / 180;
+    return [r * Math.cos(a), r * Math.sin(a)];
+  };
+  function land(x, y) {
+    const r = Math.hypot(x, y);
+    if (r < 9) return "IB";
+    if (r < 20) return "OB";
+    if (r >= 168) return "M";
+    const n = ORD[Math.round((Math.atan2(y, x) * 180 / Math.PI + 90 + 360) % 360 / 18) % 20];
+    return (r >= 154 ? "D" : r >= 98 && r < 112 ? "T" : "S") + n;
+  }
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+  const toss = ([x, y], s) => {
+    const p = [x + gauss() * s, y + gauss() * s];
+    return { d: land(...p), p };
+  };
+  const outOk = (d, out) => out === "open" || (out === "master" ? /^[DT]|B$/.test(d) : /^D|^IB$/.test(d));
+  const brains = {};
+  function brain(lv, ob, out) {
+    const key = [lv, ob, out].join();
+    if (brains[key]) return brains[key];
+    const s = LV[lv - 1][0], dist = AIMS.map((a) => {
+      const c = {};
+      for (let i = 0; i < 1500; i++) {
+        const d = toss(a, s).d;
+        c[d] = (c[d] || 0) + 1 / 1500;
+      }
+      return Object.entries(c).map(([d, p]) => [d, p, val(d, ob)]);
+    });
+    const ev = dist.map((c) => c.reduce((n, [, p, v]) => n + p * v, 0)), top = ev.indexOf(Math.max(...ev));
+    const V = [0], best = [0];
+    if (out) for (let r = 1; r <= 701; r++) {
+      V[r] = 1e6;
+      best[r] = top;
+      if (r === 1 && out !== "open") continue;
+      dist.forEach((c, k) => {
+        let go2 = 0, stay = 0, bust = 0;
+        for (const [d, p, v] of c) {
+          const q = r - v;
+          if (!v) stay += p;
+          else if (q < 0 || q === 1 && out !== "open" || q === 0 && !outOk(d, out)) bust += p;
+          else go2 += p * V[q];
+        }
+        const e = stay + bust > 0.999 ? 1e6 : (1 + go2 + bust) / (1 - stay - bust);
+        if (e < V[r]) {
+          V[r] = e;
+          best[r] = k;
+        }
+      });
+    }
+    return brains[key] = { s, top, best };
+  }
+  const LV = [[75, 300, 0.4], [45, 370, 1], [34, 410, 1.5], [28, 470, 1.9], [24, 530, 2.2], [20, 630, 2.8], [17, 730, 3.3], [14.5, 830, 3.9], [12, 960, 4.7], [9.5, 1100, 5.7]];
+  const GN = { cu: "カウントアップ", "01": "01", cr: "クリケット" }, CR = ["20", "19", "18", "17", "16", "15", "B"], LIM = { 301: 10, 501: 15, 701: 20 };
+  const vawd = (g, a, ob) => {
+    if (a.length < 3) return null;
+    const k = award(a, ob);
+    if (g !== "cr") return k === "bed" ? sum(a, ob) > 150 ? "high" : sum(a, ob) >= 100 ? "low" : null : k;
+    if (a.every((d) => /^T(1[5-9]|20)$/.test(d)) && new Set(a).size === 3) return "white";
+    return k === "high" || k === "low" || k === "bed" && +a[0].slice(1) < 15 ? null : k;
+  };
+  function calc(v) {
+    const mk = () => ({ score: v.game === "01" ? v.start : 0, m: Object.fromEntries(CR.map((k) => [k, 0])), n: 0, tot: 0, mk: 0, r: 0, aw: [] }), P = { me: mk(), ai: mk() };
+    let over = null, last = null;
+    const lim = v.game === "cu" ? R : v.game === "cr" ? 15 : LIM[v.start];
+    v.turns.forEach((t) => {
+      const a = P[t.p], o = P[t.p === "me" ? "ai" : "me"], from = a.score;
+      let bust = false;
+      a.r++;
+      for (const d of t.d) {
+        a.n++;
+        const x = val(d, v.ob);
+        if (v.game === "cu") {
+          a.score += x;
+          a.tot += x;
+        } else if (v.game === "01") {
+          const q = a.score - x;
+          if (q < 0 || q === 1 && v.out !== "open" || q === 0 && !outOk(d, v.out)) {
+            bust = true;
+            a.score = from;
+            break;
+          }
+          a.score = q;
+          if (q === 0) {
+            over = t.p;
+            break;
+          }
+        } else {
+          const k = /B$/.test(d) ? "B" : d.slice(1);
+          let c = d === "IB" ? 2 : d === "OB" ? 1 : mark(d);
+          if (k in a.m && c) {
+            const need = Math.min(c, 3 - a.m[k]);
+            a.m[k] += need;
+            a.mk += need;
+            c -= need;
+            if (c && o.m[k] < 3) {
+              a.score += c * (k === "B" ? 25 : +k);
+              a.mk += c;
+            }
+          }
+          if (CR.every((k2) => a.m[k2] >= 3) && a.score >= o.score) {
+            over = t.p;
+            break;
+          }
+        }
+      }
+      if (v.game === "01" && !bust) a.tot += from - a.score;
+      const full = t.d.length === 3 || bust || over;
+      last = { t, bust, full, gain: Math.abs(a.score - from) };
+      const w = full && !bust && vawd(v.game, t.d, v.ob);
+      if (w) a.aw.push(w);
+      last.aw = w || null;
+    });
+    if (!over && (last == null ? void 0 : last.full) && P.me.r === lim && P.ai.r === lim) {
+      const { me, ai } = P, c = v.game === "01" ? ai.score - me.score : me.score - ai.score || (v.game === "cr" ? me.mk - ai.mk : 0);
+      over = c > 0 ? "me" : c < 0 ? "ai" : "draw";
+    }
+    const cur = last && !(last.full && last.t.end) ? last.t.p : last ? last.t.p === "me" ? "ai" : "me" : v.first;
+    return { P, over, last, cur, lim };
+  }
+  const vdoc = (v, c, x) => ({ at: Date.now(), day: localDay(Date.now()), mode: "vs", game: v.game, start: v.start, out: v.out, lv: v.lv, first: v.first, ob: v.ob, score: c.P.me.score, opp: c.P.ai.score, win: c.over, aw: c.P.me.aw, n: c.P.me.n, darts: v.turns.filter((t) => t.p === "me").flatMap((t) => t.d), ...x });
+  const vlive = () => {
+    if (!S.vs) return null;
+    const c = calc(S.vs);
+    return c.over || !c.P.me.n ? null : vdoc(S.vs, c, { quit: true });
+  };
+  const vnew = (first) => {
+    const o = S.vset;
+    S.vs = { id: newId(), game: o.game, start: o.start, out: o.out, lv: o.lv, first, ob: S.set.ob, turns: [] };
+  };
+  let aiT = 0;
+  const turnOf = (v, p) => {
+    let t = v.turns.at(-1);
+    if (!t || t.end) v.turns.push(t = { p, d: [], h: [] });
+    return t;
+  };
+  function vsettle() {
+    const v = S.vs, c = calc(v);
+    if (c.over && !v.saved) {
+      v.saved = 1;
+      v.turns.at(-1).end = true;
+      S.queue[v.id] = JSON.parse(JSON.stringify(vdoc(v, c)));
+      flush();
+    }
+  }
+  function vhit(d) {
+    var _a2;
+    const v = S.vs, c = calc(v);
+    if (c.over || c.cur !== "me" || ((_a2 = c.last) == null ? void 0 : _a2.t.p) === "me" && !c.last.t.end && c.last.full) return;
+    turnOf(v, "me").d.push(d);
+    const n = calc(v);
+    if (n.last.full && !n.over) v.turns.at(-1).end = true;
+    shout(n.last.full ? n.last.aw : null);
+    vsettle();
+    change();
+  }
+  function vundo() {
+    const v = S.vs;
+    shout();
+    clearTimeout(aiT);
+    aiT = 0;
+    if (v.saved) {
+      delete v.saved;
+      S.queue[v.id] = null;
+      flush();
+    }
+    while (v.turns.length && v.turns.at(-1).p === "ai") v.turns.pop();
+    const t = v.turns.at(-1);
+    if (t) {
+      t.d.pop();
+      delete t.end;
+      if (!t.d.length) v.turns.pop();
+    }
+    change();
+  }
+  function aiAim(v, c) {
+    const b = brain(v.lv, v.ob, v.game === "01" ? v.out : null);
+    if (v.game === "cu") return AIMS[b.top];
+    if (v.game === "01") return AIMS[b.best[c.P.ai.score]];
+    const a = c.P.ai, o = c.P.me, open = CR.filter((k2) => a.m[k2] < 3), pay = CR.filter((k2) => a.m[k2] >= 3 && o.m[k2] < 3);
+    const k = pay.length && (!open.length || a.score < o.score || a.score === o.score && pay[0] !== "B" && +pay[0] >= +open[0]) ? pay[0] : open[0];
+    return !k || k === "B" ? [0, 0] : aimAt(k, 105);
+  }
+  function aiStep() {
+    var _a2;
+    aiT = 0;
+    const v = S.vs;
+    if (S.tab !== "v" || !v || $("rec").open || $("ask").open) return;
+    let c = calc(v);
+    if (c.over || c.cur !== "ai") return;
+    if (((_a2 = c.last) == null ? void 0 : _a2.t.p) === "ai" && !c.last.t.end && c.last.full) c.last.t.end = true;
+    else {
+      const x = toss(aiAim(v, c), LV[v.lv - 1][0]), t = turnOf(v, "ai");
+      t.d.push(x.d);
+      t.h.push(x.p.map((n) => +n.toFixed(1)));
+      vsettle();
+    }
+    change();
+  }
+  const short = (d) => d === "M" ? "ミス" : d === "IB" ? "BULL" : d === "OB" ? "BULL" : d[0] === "S" ? d.slice(1) : d;
+  const marks = (n) => `<svg viewBox="0 0 34 34" role="img" aria-label="${n}マーク" fill="none" stroke="#fbf1d9" stroke-width="3.5" stroke-linecap="round">${n > 0 ? '<path d="M9 25L25 9"/>' : ""}${n > 1 ? '<path d="M9 9L25 25"/>' : ""}${n > 2 ? '<circle cx="17" cy="17" r="14"/>' : ""}</svg>`;
+  const opts = (k, cur, a) => `<div class="opt">${a.map(([v, l]) => `<button data-o="${k}" data-v="${v}" aria-pressed="${String(cur) === String(v)}">${l}</button>`).join("")}</div>`;
+  function vdraw() {
+    if (fl) return;
+    const el = $("vs"), v = S.vs, o = S.vset;
+    if (!v) {
+      const l2 = LV[o.lv - 1];
+      el.innerHTML = `<div class="vset"><h2>AIと対戦</h2><h3>ゲーム</h3>${opts("game", o.game, Object.entries(GN))}` + (o.game === "01" ? `<h3>持ち点</h3>${opts("start", o.start, [[301, 301], [501, 501], [701, 701]])}<h3>上がり方</h3>${opts("out", o.out, [["open", "オープン"], ["master", "マスター"], ["double", "ダブル"]])}<p>${{ open: "どこに入れて0にしても上がりです。", master: "ダブル、トリプル、ブルで上がりです。", double: "ダブルかインブルで上がりです。" }[o.out]}</p>` : "") + `<h3>AIの強さ</h3><div class="step"><button data-l="-1" aria-label="弱くする" ${o.lv < 2 ? "disabled" : ""}>−</button><output class="n">Lv.${o.lv}</output><button data-l="1" aria-label="強くする" ${o.lv > 9 ? "disabled" : ""}>+</button></div><p>${o.game === "cr" ? `1ラウンド平均 約${l2[2]}マークの腕前` : `カウントアップ平均 約${l2[1]}点の腕前`}</p><h3>先攻</h3>${opts("first", o.first, [["me", "あなた"], ["ai", "AI"]])}<button class="go2" data-a="start">対戦を始める</button></div>`;
+      return;
+    }
+    const c = calc(v), { me, ai } = c.P, l = c.last, wide = matchMedia("(min-width:900px) and (orientation:landscape)").matches;
+    const stat = (a) => v.game === "cr" ? `${(a.n ? a.mk / a.n * 3 : 0).toFixed(2)}マーク` : `平均${Math.round(a.n ? a.tot / a.n * 3 : 0)}点`;
+    const box = (p, n) => `<div class="${!c.over && c.cur === p ? "on" : ""}"><p><b>${n}</b><span>${stat(c.P[p])}</span></p><b class="n">${c.P[p].score}</b></div>`;
+    const mine = c.cur === "me" && !c.over;
+    const show = mine && !((l == null ? void 0 : l.t.p) === "me" && !l.t.end) ? { d: [] } : (l == null ? void 0 : l.t) || { d: [] };
+    const rd = Math.min(c.lim, c.over || !mine && (l == null ? void 0 : l.t.p) === "ai" || l && !l.t.end ? Math.max(me.r, ai.r) : Math.min(me.r, ai.r) + 1);
+    let h = `<div class="duo">${box("me", "あなた")}${box("ai", "AI Lv." + v.lv)}</div><div class="vd"><b>R${rd}/${c.lim}</b>${[0, 1, 2].map((i) => show.d[i] ? `<span>${short(show.d[i])}</span>` : '<span class="e"></span>').join("")}</div>`;
+    const hits = ((l == null ? void 0 : l.t.p) === "ai" ? l.t.h : []).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#14120f" stroke-width="3"/>`).join("");
+    const svg = '<svg id="vb" viewBox="-200 -200 400 400" role="img" aria-label="AIの着弾点"></svg>';
+    const any = v.turns.some((t) => t.p === "me"), undoB = (c2) => `<button class="${c2}" data-a="undo" ${any ? "" : "disabled"}>1本戻す</button>`;
+    let body;
+    if (c.over) {
+      body = `<div class="fin"><h2>${c.over === "me" ? "勝ち!" : c.over === "ai" ? "負け" : "引き分け"}</h2><p>${v.game === "01" ? v.start : GN[v.game]} ・ あなた ${me.score} / AI ${ai.score} ・ ${stat(me)}</p><button class="next" data-a="again">もう一度(先攻を交代)</button><button data-a="setup">設定を変える</button>${l.t.p === "me" ? '<button class="bk" data-a="undo">最後の1本を戻す</button>' : ""}</div>`;
+    } else if (!mine) {
+      const my = (l == null ? void 0 : l.t.p) === "me";
+      body = (wide ? "" : svg) + `<div class="inp"><p class="turn">${my ? l.bust ? "バースト。このラウンドは0点です" : `このラウンド ${l.gain}点。次はAI` : (l == null ? void 0 : l.bust) ? "AIはバースト" : "AIが投げています"}</p>${undoB("u")}</div>`;
+    } else if (v.game === "cr") {
+      body = `<div class="inp">${crow(me, ai)}<div class="low" style="grid-template-columns:1fr 1fr"><button class="m" data-d="M">ミス</button>${undoB("u")}</div></div>`;
+    } else {
+      body = `<div class="inp"><p class="how"><span>タップ <b>シングル</b></span><span>フリック <b>↑トリプル ↓ダブル</b></span></p><div class="nums n">${Array.from({ length: 20 }, (_, i) => `<button data-n="${20 - i}" aria-label="${20 - i}。上矢印でトリプル、下矢印でダブル">${20 - i}</button>`).join("")}</div><div class="low"><button class="r" data-d="IB">インブル</button><button class="r" data-d="OB">アウター</button><button class="m" data-d="M">ミス</button>${undoB("u")}</div></div>`;
+    }
+    el.innerHTML = `<div class="play">${wide ? svg : ""}${h}${body}</div>`;
+    if ($("vb")) {
+      $("vb").innerHTML = plain || (plain = boardSvg(""));
+      $("vb").insertAdjacentHTML("beforeend", hits);
+    }
+    if (!c.over && c.cur === "ai" && !aiT) {
+      const full = (l == null ? void 0 : l.t.p) === "ai" && !l.t.end && l.full;
+      aiT = setTimeout(aiStep, (l == null ? void 0 : l.t.p) === "me" ? 1500 : full ? 1300 : 750);
+    }
+  }
+  let plain = "";
+  function crow(me, ai) {
+    return '<div class="cr h"><span>自分</span><span></span><span></span><span></span><span>AI</span></div>' + CR.map((k) => {
+      const dead = me.m[k] >= 3 && ai.m[k] >= 3, b = k === "B" ? [["OB", "BULL"], ["IB", "インブル"]] : [["S" + k, k], ["D" + k, "D" + k], ["T" + k, "T" + k]];
+      return `<div class="cr ${dead ? "x" : ""}">${marks(me.m[k])}${b.map(([d, l], i) => `<button class="${k === "B" ? "" : "n"}" ${k === "B" && i ? 'style="grid-column:3/5"' : ""} data-d="${d}">${l}</button>`).join("")}${marks(ai.m[k])}</div>`;
+    }).join("");
+  }
+  $("vs").onclick = (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const { o, v, l, a, d, n } = b.dataset;
+    if (o) S.vset = { ...S.vset, [o]: o === "start" ? +v : v };
+    else if (l) S.vset = { ...S.vset, lv: Math.min(10, Math.max(1, S.vset.lv + +l)) };
+    else if (d) return vhit(d);
+    else if (n) return e.detail === 0 && Date.now() - lastLift > 700 ? vhit("S" + n) : void 0;
+    else if (a === "start") vnew(S.vset.first);
+    else if (a === "again") vnew(S.vs.first === "me" ? "ai" : "me");
+    else if (a === "setup") S.vs = null;
+    else if (a === "undo") return vundo();
+    change();
+    if (a) scrollTo(0, 0);
+  };
+  let fl = null;
+  const flick = (y) => {
+    const d = y - fl.y;
+    return d < -18 ? "T" : d > 18 ? "D" : "S";
+  };
+  function peek() {
+    const b = $("fk"), q = fl.r;
+    b.textContent = (fl.m === "S" ? "" : fl.m) + fl.n;
+    b.className = "n " + fl.m;
+    b.hidden = false;
+    b.style.left = Math.min(innerWidth - 62, Math.max(62, q.left + q.width / 2)) + "px";
+    b.style.top = Math.max(84, q.top - 14) + "px";
+  }
+  let lastLift = 0;
+  const press = (t, id, y) => {
+    const b = t.closest("[data-n]");
+    if (!b || fl) return false;
+    fl = { id, y, n: b.dataset.n, m: "S", r: b.getBoundingClientRect() };
+    peek();
+    return true;
+  };
+  const slide = (id, y) => {
+    if (!fl || fl.id !== id) return;
+    const m = flick(y);
+    if (m !== fl.m) {
+      fl.m = m;
+      peek();
+    }
+  };
+  const lift = (id, y, ok) => {
+    if (!fl || fl.id !== id) return;
+    const d = flick(y) + fl.n;
+    fl = null;
+    lastLift = Date.now();
+    $("fk").hidden = true;
+    ok ? vhit(d) : draw();
+  };
+  if (window.PointerEvent) {
+    $("vs").addEventListener("pointerdown", (e) => {
+      if (!e.button) press(e.target, e.pointerId, e.clientY);
+    });
+    addEventListener("pointermove", (e) => slide(e.pointerId, e.clientY));
+    addEventListener("pointerup", (e) => lift(e.pointerId, e.clientY, true));
+    addEventListener("pointercancel", (e) => lift(e.pointerId, e.clientY, false));
+  } else {
+    const each = (e, f) => Array.from(e.changedTouches).forEach((t) => f(t.identifier, t.clientY));
+    $("vs").addEventListener("touchstart", (e) => {
+      const t = e.changedTouches[0];
+      if (press(e.target, t.identifier, t.clientY)) e.preventDefault();
+    }, { passive: false });
+    $("vs").addEventListener("touchmove", (e) => {
+      if (fl) e.preventDefault();
+      each(e, slide);
+    }, { passive: false });
+    $("vs").addEventListener("touchend", (e) => each(e, (i, y) => lift(i, y, true)));
+    $("vs").addEventListener("touchcancel", (e) => each(e, (i, y) => lift(i, y, false)));
+  }
+  $("vs").addEventListener("keydown", (e) => {
+    var _a2;
+    const n = (_a2 = e.target.dataset) == null ? void 0 : _a2.n, m = { ArrowUp: "T", ArrowDown: "D" }[e.key];
+    if (n && m) {
+      e.preventDefault();
+      vhit(m + n);
+    }
+  });
+  const tab = (t) => {
+    shout();
+    clearTimeout(aiT);
+    aiT = 0;
+    S.tab = t;
+    change();
+    scrollTo(0, 0);
+  };
+  $("tp").onclick = () => tab("p");
+  $("tv").onclick = () => tab("v");
+  $("stop").onclick = () => {
+    want = null;
+    clearTimeout(aiT);
+    aiT = 0;
+    $("ask").showModal();
+  };
+  $("ask").onclose = () => draw();
+  addEventListener("resize", () => {
+    if (S.tab === "v" && S.vs) draw();
+  });
+  let day, trend, pick = null, pts = [];
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt() + ";");
+  const jp = (d) => {
+    const [y, m, n] = d.split("-").map(Number);
+    return `${m}月${n}日(${"日月火水木金土"[new Date(y, m - 1, n).getDay()]})`;
+  };
+  const hm = (t) => {
+    const d = new Date(t);
+    return d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0");
+  };
+  function record() {
+    if (!$("rec").open) return;
+    const all = games(), today = localDay(Date.now()), days = [.../* @__PURE__ */ new Set([...all.map((g) => g.day), today])].sort();
+    if (!days.includes(day)) day = today;
+    const i = days.indexOf(day), L = all.filter((g) => g.day === day), A = L.flatMap(awards), F = L.filter((g) => !g.quit && g.mode !== "vs"), W = L.filter((g) => !g.quit && g.mode === "vs");
+    $("dd").textContent = jp(day) + (day === today ? " 今日" : "");
+    $("dp").disabled = i <= 0;
+    $("dx").disabled = i >= days.length - 1;
+    $("dp").onclick = () => {
+      day = days[i - 1];
+      record();
+    };
+    $("dx").onclick = () => {
+      day = days[i + 1];
+      record();
+    };
+    $("tot").textContent = A.length;
+    $("sum").textContent = `アワード合計 ・ ${F.length + W.length}ゲーム ・ ${L.reduce((n, g) => {
+      var _a2;
+      return n + ((_a2 = g.n) != null ? _a2 : g.darts.length);
+    }, 0)}本`;
+    $("aws").innerHTML = Object.entries(AW).map(([k, [l]]) => {
+      const c = A.filter((x) => x === k).length;
+      return `<div class="${c ? "" : "z"}">${l}<b class="n">${c}</b></div>`;
+    }).join("");
+    $("gms").innerHTML = (F.length ? "<h3>この日のゲーム</h3>" : "") + [...F].reverse().map((g) => `<div class="gm"><span>${hm(g.at)}</span><b class="n">${g.target === "B" ? "BULL" : esc(g.target)}</b><span><b class="n">${+g.score}</b> / 目標${+g.goal}</span><span>${g.cleared ? "✓ クリア" : "未達"}</span></div>`).join("");
+    const wl = ["cu", "01", "cr"].map((k) => [k, all.filter((g) => g.mode === "vs" && !g.quit && g.game === k)]).filter((x) => x[1].length);
+    $("vss").innerHTML = wl.length ? "<h3>AI対戦</h3>" + [...W].reverse().map((g) => `<div class="vr"><span>${hm(g.at)}</span><span>${g.game === "01" ? +g.start : GN[g.game]} Lv.${+g.lv} <b class="n">${+g.score} – ${+g.opp}</b></span><span>${g.win === "me" ? "✓ 勝ち" : g.win === "ai" ? "負け" : "引き分け"}</span></div>`).join("") + `<p style="margin-top:8px">通算: ${wl.map(([k, a]) => `${GN[k]} ${a.filter((g) => g.win === "me").length}勝${a.filter((g) => g.win === "ai").length}敗`).join(" ・ ")}</p>` : "";
+    $("chips").innerHTML = NUMS.map((t) => `<button data-t="${t}" class="${t === trend ? "on" : ""}" aria-pressed="${t === trend}">${t === "B" ? "BULL" : t}</button>`).join("");
+    chart(all);
+    const rows2 = days.map((d) => [d, all.filter((g) => g.day === d).flatMap(awards).length]).reverse().slice(0, 14), mx = Math.max(1, ...rows2.map((x) => x[1]));
+    $("dys").innerHTML = rows2.map(([d, n]) => `<button class="dy ${d === day ? "on" : ""}" data-d="${esc(d)}"><span>${jp(d)}</span><span><i style="width:${n / mx * 100}%"></i></span><span class="n">${n}</span></button>`).join("");
+  }
+  function chart(all = games()) {
+    const el = $("ch"), W = el.clientWidth, H = el.clientHeight, a = all.filter((g2) => !g2.quit && g2.mode !== "vs" && g2.target === trend).slice(-30);
+    pts = [];
+    if (!W) return;
+    if (!a.length) {
+      el.innerHTML = "";
+      $("tip").textContent = `${name(trend)}の記録はまだありません。1ゲーム終えるとここに出ます。`;
+      return;
+    }
+    if (pick === null || pick >= a.length) pick = a.length - 1;
+    const goal = goalOf(trend), top = Math.max(goal, ...a.map((g2) => g2.score)) * 1.12, st = top > 900 ? 400 : top > 450 ? 200 : 100;
+    const l = 44, rt = 14, b = 24, y = (v) => H - b - v / top * (H - b - 8), x = (i) => a.length < 2 ? (l + W - rt) / 2 : l + 8 + i * (W - rt - l - 16) / (a.length - 1);
+    let h = "";
+    for (let v = 0; v <= top; v += st) h += `<path d="M${l} ${y(v)}H${W - rt}" stroke="#d6c396"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+    h += `<path d="M${l} ${y(goal)}H${W - rt}" stroke="#4a4335" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${l + 4}" y="${y(goal) - 6}">今の目標 ${goal}</text>`;
+    pts = a.map((g2, i) => [x(i), y(g2.score)]);
+    h += `<path d="M${pts.map((p) => p.join(" ")).join("L")}" fill="none" stroke="#c91f2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    h += `<path d="M${pts[pick][0]} 8V${H - b}" stroke="#14120f"/>` + pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === pick ? 7 : 4.5}" fill="#c91f2e" stroke="#f5e6c2" stroke-width="2"/>`).join("");
+    const sd = (g2) => {
+      const [, m, n] = g2.day.split("-");
+      return +m + "/" + +n;
+    };
+    h += a.length < 2 ? `<text x="${x(0)}" y="${H - 5}" text-anchor="middle">${sd(a[0])}</text>` : `<text x="${l}" y="${H - 5}">${sd(a[0])}</text><text x="${W - rt}" y="${H - 5}" text-anchor="end">${sd(a.at(-1))}</text>`;
+    el.innerHTML = h;
+    const g = a[pick], av = Math.round(a.reduce((n, g2) => n + g2.score, 0) / a.length);
+    $("tip").innerHTML = `<b class="n">${+g.score}</b>${jp(g.day)} ${hm(g.at)}${pick === a.length - 1 ? " 最新" : ""} ・ 平均${av} ・ 最高${Math.max(...a.map((g2) => g2.score))}`;
+  }
+  const near = (e) => {
+    if (!pts.length) return;
+    const x = e.clientX - $("ch").getBoundingClientRect().left;
+    let k = 0;
+    pts.forEach((p, i) => {
+      if (Math.abs(p[0] - x) < Math.abs(pts[k][0] - x)) k = i;
+    });
+    if (k !== pick) {
+      pick = k;
+      chart();
+    }
+  };
+  $("ch").onpointermove = near;
+  $("ch").onpointerdown = near;
+  $("ch").onclick = near;
+  $("ch").onkeydown = (e) => {
+    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (d && pts[pick + d]) {
+      e.preventDefault();
+      pick += d;
+      chart();
+    }
+  };
+  $("chips").onclick = (e) => {
+    var _a2;
+    const t = (_a2 = e.target.closest("button")) == null ? void 0 : _a2.dataset.t;
+    if (t) {
+      trend = t;
+      pick = null;
+      record();
+    }
+  };
+  $("dys").onclick = (e) => {
+    var _a2;
+    const d = (_a2 = e.target.closest("button")) == null ? void 0 : _a2.dataset.d;
+    if (d) {
+      day = d;
+      record();
+      $("rec").scrollTo(0, 0);
+    }
+  };
+  $("orec").onclick = () => {
+    shout();
+    $("xm").textContent = "";
+    day = localDay(Date.now());
+    trend = S.game.target;
+    pick = null;
+    clearTimeout(aiT);
+    aiT = 0;
+    $("rec").showModal();
+    $("rec").scrollTo(0, 0);
+    record();
+  };
+  $("xo").onclick = async () => {
+    const t = pack(), n = Object.keys(kept()).length;
+    try {
+      await navigator.clipboard.writeText(t);
+      $("xm").textContent = `${n}件の記録をコピーしました。`;
+    } catch {
+      $("xt").value = t;
+      $("xt").focus();
+      $("xt").select();
+      $("xm").textContent = "上の文字をすべて選んでコピーしてください。";
+    }
+  };
+  $("xi").onclick = () => {
+    if (!$("xt").value.trim()) return $("xm").textContent = "先に、コピーした記録を貼り付けてください。";
+    $("xm").textContent = unpack($("xt").value);
+    $("xt").value = "";
+  };
+  $("crec").onclick = () => $("rec").close();
+  $("rec").onclose = () => draw();
+  const ro = new ResizeObserver(() => {
+    if ($("rec").open) chart();
+  });
+  ro.observe($("ch"));
+  function rows() {
+    $("mk").textContent = S.set.marks.toFixed(1);
+    $("ob").value = S.set.ob;
+    $("rows").innerHTML = NUMS.map((t) => `<div class="row"><b class="n">${t === "B" ? "BULL" : t}</b><input id="g${t}" type="number" inputmode="numeric" min="1" max="${maxOf(t)}" aria-label="${name(t)}の目標点" value="${goalOf(t)}"><span id="e${t}"></span></div>`).join("");
+    eq();
+  }
+  const eq = () => NUMS.forEach((t) => $("e" + t).textContent = t === "B" ? `${(goalOf(t) / 50 / R).toFixed(1)}本/ラウンド` : `${(goalOf(t) / t / R).toFixed(1)}マーク/ラウンド`);
+  const saveSet = () => {
+    S.dirty.set = 1;
+    change();
+    flush();
+  };
+  const step = (d) => {
+    S.set.marks = Math.min(9, Math.max(0.5, S.set.marks + d));
+    S.set.own = S.set.own.B ? { B: S.set.own.B } : {};
+    rows();
+    saveSet();
+  };
+  $("dn").onclick = () => step(-0.5);
+  $("up").onclick = () => step(0.5);
+  $("rows").addEventListener("change", (e) => {
+    const t = e.target.id.slice(1), v = Math.round(+e.target.value);
+    if (v > 0) S.set.own = { ...S.set.own, [t]: Math.min(maxOf(t), v) };
+    e.target.value = goalOf(t);
+    eq();
+    saveSet();
+  });
+  $("ob").onchange = () => {
+    S.set.ob = +$("ob").value;
+    if (!S.game.darts.length) S.game.ob = S.set.ob;
+    saveSet();
+  };
+  $("open").onclick = () => {
+    rows();
+    $("set").showModal();
+  };
+  $("cls").onclick = () => $("set").close();
+  const say = (t) => {
+    $("sync").textContent = t;
+  };
+  async function flush() {
+    if (!window.claude) {
+      for (const k in S.queue) if (!S.queue[k]) delete S.queue[k];
+      return store();
+    }
+    if (!db || busy) return;
+    busy = true;
+    try {
+      for (; ; ) {
+        const id = Object.keys(S.queue)[0];
+        if (id) {
+          const v = S.queue[id], r = db.doc("games/" + id);
+          v ? await r.set(v) : await r.delete();
+          if (S.queue[id] === v) {
+            delete S.queue[id];
+            v ? G[id] = v : delete G[id];
+          }
+          store();
+          continue;
+        }
+        const k = Object.keys(S.dirty).find((x) => S.dirty[x]);
+        if (!k) break;
+        S.dirty[k] = 0;
+        try {
+          await db.doc("state/" + k).set(JSON.parse(JSON.stringify(S[k])));
+        } catch (e) {
+          S.dirty[k] = 1;
+          throw e;
+        }
+        store();
+      }
+      say("保存済み");
+    } catch {
+      say("未送信あり。この端末に保存中");
+    }
+    busy = false;
+  }
+  async function connect() {
+    var _a2, _b2;
+    try {
+      db = await ((_b2 = (_a2 = window.claude) == null ? void 0 : _a2.use) == null ? void 0 : _b2.call(_a2, "db"));
+    } catch {
+    }
+    if (!db) return;
+    const take = (k, ok) => db.doc("state/" + k).onSnapshot((s) => {
+      var _a3;
+      if (!s.exists || S.dirty[k] || ((_a3 = s.metadata) == null ? void 0 : _a3.fromCache)) return;
+      const v = JSON.parse(JSON.stringify(s.data()));
+      if (!ok(v) || JSON.stringify(v) === JSON.stringify(S[k])) return;
+      S[k] = v;
+      if (!S.game.darts.length && (S.game.target !== S.prog.cur || S.game.ob !== S.set.ob)) S.game = fresh();
+      if (k === "set" && $("set").open && !$("rows").contains(document.activeElement)) rows();
+      change();
+    }, () => say("この端末に保存"));
+    take("set", (v) => v.marks > 0 && v.own && v.ob);
+    take("prog", (v) => NUMS.includes(v.cur) && Array.isArray(v.cleared));
+    db.collection("games").orderBy("at", "desc").limit(1e3).onSnapshot((s) => {
+      G = Object.fromEntries(s.docs.map((d) => [d.id, d.data()]));
+      draw();
+      record();
+    }, () => say("記録を読み込めません"));
+    flush();
+  }
+  addEventListener("online", flush);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      flush();
+      awake();
+    }
+  });
+  const awake = async () => {
+    var _a2;
+    try {
+      await ((_a2 = navigator.wakeLock) == null ? void 0 : _a2.request("screen"));
+    } catch {
+    }
+  };
+  addEventListener("pointerdown", awake, { once: true });
+  function start(d) {
+    var _a2;
+    let o = d == null ? void 0 : d.S;
+    if (!o) try {
+      o = JSON.parse(localStorage.getItem(KEY));
+    } catch {
+    }
+    if ((o == null ? void 0 : o.set) && o.prog) S = { ...S, ...o };
+    if (!S.game) S.game = fresh();
+    if ((_a2 = S.vs) == null ? void 0 : _a2.turns.length) {
+      const l = calc(S.vs).last;
+      if (l.t.p === "me" && l.full) l.t.end = true;
+    }
+    draw();
+    connect();
+  }
+  const hot = (_a = window.claude) == null ? void 0 : _a.hot;
+  (_b = hot == null ? void 0 : hot.snapshot) == null ? void 0 : _b.call(hot, () => ({ S }));
+  (hot == null ? void 0 : hot.ready) ? hot.ready(start) : start((_c = hot == null ? void 0 : hot.data) != null ? _c : {});
+})();
 </script><script>
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-navigator.storage?.persist?.().catch(()=>{});
+var _a, _b;
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {
+});
+(_b = (_a = navigator.storage) == null ? void 0 : _a.persist) == null ? void 0 : _b.call(_a).catch(() => {
+});
 </script></body></html>
