@@ -9,8 +9,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
+/* 文字はアプリで使う分だけを fonts/ に入れてある。文言に新しい漢字などを足したら fonts/get-fonts.py で作り直す */
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:500;src:url(fonts/zen-500.woff2) format("woff2")}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;src:url(fonts/zen-700.woff2) format("woff2")}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:900;src:url(fonts/zen-900.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(fonts/barlow-700.woff2) format("woff2")}
 :root{color-scheme:dark;--bg:#0d5238;--deep:#083a27;--ink:#fbf1d9;--soft:#c9dcc4;--black:#14120f;--red:#c91f2e;--cream:#f5e6c2}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -18,7 +22,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 "Zen Kaku
 button,input,select{font:inherit;color:inherit}
 button{border:0;border-radius:10px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;min-height:44px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.n{font-family:"Barlow Condensed","Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
 #app,#vs{min-height:100%;max-width:1240px;margin:auto;padding:10px 16px 16px;display:grid;gap:10px;grid-template:auto auto auto 1fr/minmax(0,2fr) minmax(0,3fr);grid-template-areas:"lad lad" "brd sco" "rnd rnd" "pad pad"}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
@@ -142,7 +146,7 @@ dialog input,dialog select{width:100%;height:44px;font-size:18px;border:2px soli
 </style></head><body>
 <header id="top"><div><h1>ダーツ練習</h1><div class="tabs"><button id="tp">練習</button><button id="tv">AI対戦</button></div><p id="sync" role="status">この端末に保存</p></div><div><button id="orec">記録</button><button id="open">目標</button><button id="stop" hidden>中断</button></div></header>
 <script>
-window.onerror=function(m,f,l){var d=document.getElementById('err')||document.createElement('div');d.id='err';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#a00;padding:10px;font:14px sans-serif';d.textContent='エラー c76ff567: '+m+' ('+l+') '+navigator.userAgent;document.body.appendChild(d)};
+window.onerror=function(m,f,l){var d=document.getElementById('err')||document.createElement('div');d.id='err';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#a00;padding:10px;font:14px sans-serif';d.textContent='エラー 12/30 09:54 378560: '+m+' ('+l+') '+navigator.userAgent;document.body.appendChild(d)};
 </script><main id="app">
 <nav id="lad" aria-label="練習するナンバー"></nav>
 <svg id="brd" viewBox="-200 -200 400 400" role="img"></svg>
@@ -166,7 +170,7 @@ window.onerror=function(m,f,l){var d=document.getElementById('err')||document.cr
 <h3>スコアの推移</h3><div id="chips" class="n"></div><p id="tip" aria-live="polite"></p><svg id="ch" role="img" tabindex="0" aria-label="スコアの推移"></svg>
 <h3>日ごとのアワード数</h3><div id="dys"></div>
 <h3>記録の引っ越し</h3><p style="font-size:14px">「記録をコピー」を押し、もう一方のアプリの同じ場所に貼り付けて「取り込む」を押すと、記録が合わさります。同じ記録が二重になることはありません。</p>
-<button id="xo" style="width:100%">記録をコピー</button><textarea id="xt" rows="3" aria-label="コピーした記録を貼り付ける" placeholder="ここに貼り付け" spellcheck="false" autocapitalize="off"></textarea><button id="xi" class="red" style="width:100%">取り込む</button><p id="xm" role="status"></p></dialog>
+<button id="xo" style="width:100%">記録をコピー</button><textarea id="xt" rows="3" aria-label="コピーした記録を貼り付ける" placeholder="ここに貼り付け" spellcheck="false" autocapitalize="off"></textarea><button id="xi" class="red" style="width:100%">取り込む</button><p id="xm" role="status"></p><p id="ver" style="font-size:13px"></p></dialog>
 <dialog id="ask" aria-labelledby="askh"><h2 id="askh">途中のゲームをやめますか?</h2><p>ここまでのアワードは記録に残り、スコアは残りません。</p><div class="btns"><button id="no">続ける</button><button id="yes" class="red">やめる</button></div></dialog>
 <script>
 (function() {
@@ -1146,6 +1150,34 @@ window.onerror=function(m,f,l){var d=document.getElementById('err')||document.cr
 var _a, _b;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {
 });
+(() => {
+  const V = "12/30 09:54 378560";
+  document.getElementById("ver").textContent = "アプリの版: " + V;
+  let busy = false;
+  async function check() {
+    if (busy || document.hidden || document.querySelector("dialog[open]")) return;
+    busy = true;
+    try {
+      const r = await fetch("version.txt?" + Date.now(), { cache: "no-store" }), v = r.ok ? (await r.text()).trim() : V;
+      if (/^[\w./: -]{5,40}$/.test(v) && v !== V && sessionStorage.getItem("tried") !== v) {
+        const n = await fetch("./?" + Date.now(), { cache: "reload" }), t = await n.clone().text();
+        if (n.ok && t.includes(v)) {
+          if (window.caches) {
+            for (const k of await caches.keys()) if (/^darts-(?!fonts)/.test(k)) await (await caches.open(k)).put("./", n.clone());
+          }
+          sessionStorage.setItem("tried", v);
+          location.reload();
+        }
+      }
+    } catch (e) {
+    }
+    busy = false;
+  }
+  document.addEventListener("visibilitychange", check);
+  addEventListener("pageshow", check);
+  addEventListener("online", check);
+  setInterval(check, 6e5);
+})();
 (_b = (_a = navigator.storage) == null ? void 0 : _a.persist) == null ? void 0 : _b.call(_a).catch(() => {
 });
 </script></body></html>
