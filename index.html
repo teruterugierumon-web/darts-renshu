@@ -142,7 +142,7 @@ dialog input,dialog select{width:100%;height:44px;font-size:18px;border:2px soli
 </style></head><body>
 <header id="top"><div><h1>ダーツ練習</h1><div class="tabs"><button id="tp">練習</button><button id="tv">AI対戦</button></div><p id="sync" role="status">この端末に保存</p></div><div><button id="orec">記録</button><button id="open">目標</button><button id="stop" hidden>中断</button></div></header>
 <script>
-window.onerror=function(m,f,l){var d=document.getElementById('err')||document.createElement('div');d.id='err';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#a00;padding:10px;font:14px sans-serif';d.textContent='エラー 57788bf8: '+m+' ('+l+') '+navigator.userAgent;document.body.appendChild(d)};
+window.onerror=function(m,f,l){var d=document.getElementById('err')||document.createElement('div');d.id='err';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#a00;padding:10px;font:14px sans-serif';d.textContent='エラー c76ff567: '+m+' ('+l+') '+navigator.userAgent;document.body.appendChild(d)};
 </script><main id="app">
 <nav id="lad" aria-label="練習するナンバー"></nav>
 <svg id="brd" viewBox="-200 -200 400 400" role="img"></svg>
@@ -247,7 +247,7 @@ window.onerror=function(m,f,l){var d=document.getElementById('err')||document.cr
     const d = new Date(t);
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   };
-  const AW = { black: ["スリーインザブラック", "3 IN THE BLACK"], hat: ["ハットトリック", "HAT TRICK"], t80: ["トン80", "TON 80"], bed: ["スリーインザベッド", "3 IN A BED"], high: ["ハイトン", "HIGH TON"], low: ["ロートン", "LOW TON"], white: ["ホワイトホース", "WHITE HORSE"] };
+  const AW = { black: ["スリーインザブラック", "3 IN THE BLACK"], hat: ["ハットトリック", "HAT TRICK"], t80: ["トン80", "TON 80"], bed: ["スリーインザベッド", "3 IN A BED"], high: ["ハイトン", "HIGH TON"], low: ["ロウトン", "LOW TON"], white: ["ホワイトホース", "WHITE HORSE"] };
   function award(a, ob) {
     if (a.length < 3) return null;
     if (a.every((d) => d === "IB")) return "black";
@@ -383,22 +383,22 @@ window.onerror=function(m,f,l){var d=document.getElementById('err')||document.cr
       return `<div class="${i === cur ? "on " : ""}${award(a, g.ob) ? "aw" : ""}"><small>${i + 1}</small>${a.length ? sum(a, g.ob) : "–"}</div>`;
     }).join("");
     const now = g.darts.slice(cur * 3, cur * 3 + 3);
-    $("ds").innerHTML = [0, 1, 2].map((i) => now[i] ? `<div>${label(now[i])}</div>` : '<div class="e"></div>').join("");
+    $("ds").innerHTML = [0, 1, 2].map((i) => now[i] ? `<div>${t === "B" && g.ob === 50 && now[i] === "OB" ? "ブル" : label(now[i])}</div>` : '<div class="e"></div>').join("");
     $("pad").hidden = done;
     $("res").hidden = !done;
     if (!done) {
-      const b = t === "B" ? [["IB", "インブル", 50, "t"], ["OB", "アウターブル", g.ob, ""], ["M", "ミス", 0, "m"]] : [["S" + t, "シングル", +t, ""], ["D" + t, "ダブル", t * 2, ""], ["T" + t, "トリプル", t * 3, "t"], ["M", "ミス", 0, "m"]];
-      const sig = t + g.ob;
+      const br = byRound(g), b = br ? [[3, "ハットトリック", 150, "t"], [2, "ロウトン", 100, ""], [1, "ワンブル", 50, ""], [0, "ノーブル", 0, "m"]] : t === "B" ? [["IB", "インブル", 50, "t"], ["OB", "アウターブル", g.ob, ""], ["M", "ミス", 0, "m"]] : [["S" + t, "シングル", +t, ""], ["D" + t, "ダブル", t * 2, ""], ["T" + t, "トリプル", t * 3, "t"], ["M", "ミス", 0, "m"]];
+      const sig = t + g.ob + br;
       if ($("pad").dataset.sig !== sig) {
         $("pad").dataset.sig = sig;
         $("pad").className = b.length === 3 ? "three" : "";
-        $("pad").innerHTML = b.map(([d, l, v, c]) => `<button data-d="${d}" class="${c}">${l}<small class="n">${v}</small></button>`).join("") + '<button class="u" id="undo">1本戻す</button>';
+        $("pad").innerHTML = b.map(([d, l, v, c]) => `<button data-${br ? "k" : "d"}="${d}" class="${c}">${l}<small class="n">${v}</small></button>`).join("") + `<button class="u" id="undo">${br ? "1ラウンド" : "1本"}戻す</button>`;
       }
       $("undo").disabled = !n;
     } else {
       const ok = score >= goal, nx = nextOf(t, ok), stat = t === "B" ? `ブル ${g.darts.filter((d) => d !== "M").length}本 / ${D}本` : `1ラウンド平均 ${(g.darts.reduce((s, d) => s + mark(d), 0) / R).toFixed(2)}マーク`;
       const lap = ok && NUMS.every((x) => x === t || S.prog.cleared.includes(x));
-      $("res").innerHTML = `<h2>${lap ? "全ナンバー制覇!" : ok ? "クリア!" : `あと${goal - score}点`}</h2><p>${stat}</p>` + (ok ? `<button class="go" data-a="next">${lap ? "ブルから2周目へ".replace("2", S.prog.laps + 2) : `次は${name(nx)}で${goalOf(nx)}点`}</button><button data-a="again">${name(t)}をもう一度</button>` : `<button class="go" data-a="again">${name(t)}をもう一度</button><button data-a="next">${name(nx)}へ進む</button>`) + '<button class="bk" data-a="undo">最後の1本を戻す</button>';
+      $("res").innerHTML = `<h2>${lap ? "全ナンバー制覇!" : ok ? "クリア!" : `あと${goal - score}点`}</h2><p>${stat}</p>` + (ok ? `<button class="go" data-a="next">${lap ? "ブルから2周目へ".replace("2", S.prog.laps + 2) : `次は${name(nx)}で${goalOf(nx)}点`}</button><button data-a="again">${name(t)}をもう一度</button>` : `<button class="go" data-a="again">${name(t)}をもう一度</button><button data-a="next">${name(nx)}へ進む</button>`) + `<button class="bk" data-a="undo">最後の${byRound(g) ? "ラウンド" : "1本"}を戻す</button>`;
     }
   }
   function nextOf(t, ok) {
@@ -416,10 +416,17 @@ window.onerror=function(m,f,l){var d=document.getElementById('err')||document.cr
     store();
     draw();
   };
-  function hit(d) {
+  const byRound = (g) => g.target === "B" && g.ob === 50 && g.darts.length % 3 === 0;
+  let lastRound = 0;
+  function hitRound(k) {
+    if (Date.now() - lastRound < 300 || S.game.darts.length >= D) return;
+    lastRound = Date.now();
+    hit(...[0, 1, 2].map((i) => i < k ? "OB" : "M"));
+  }
+  function hit(...ds) {
     const g = S.game;
     if (g.darts.length >= D) return;
-    g.darts.push(d);
+    g.darts.push(...ds);
     if (g.darts.length === D) {
       const at = Date.now(), goal = goalOf(g.target), score = sum(g.darts, g.ob);
       S.queue[g.id] = { at, day: localDay(at), mode: "countup", target: g.target, goal, score, cleared: score >= goal, ob: g.ob, darts: [...g.darts] };
@@ -434,7 +441,8 @@ window.onerror=function(m,f,l){var d=document.getElementById('err')||document.cr
     const g = S.game;
     if (!g.darts.length) return;
     if (g.darts.length === D) S.queue[g.id] = null;
-    g.darts.pop();
+    lastRound = 0;
+    g.darts.splice(byRound(g) ? -3 : -1);
     change();
     flush();
   }
@@ -459,7 +467,7 @@ window.onerror=function(m,f,l){var d=document.getElementById('err')||document.cr
   $("pad").onclick = (e) => {
     const b = e.target.closest("button");
     if (!b) return;
-    b.id === "undo" ? undo() : hit(b.dataset.d);
+    b.id === "undo" ? undo() : b.dataset.k ? hitRound(+b.dataset.k) : hit(b.dataset.d);
   };
   $("res").onclick = (e) => {
     const b = e.target.closest("button");

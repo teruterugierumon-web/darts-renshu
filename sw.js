@@ -1,5 +1,5 @@
 // 電波がなくても開けるように、アプリ本体と文字を端末に置いておく
-const V='darts-57788bf8',F='darts-fonts',CORE=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const V='darts-c76ff567',F='darts-fonts',CORE=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('darts-')&&x!==V&&x!==F).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{
